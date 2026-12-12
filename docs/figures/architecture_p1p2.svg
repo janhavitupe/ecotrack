@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1167" viewBox="0 0 2200 1167">
+<rect x="0" y="0" width="2200" height="1167" fill="#FFFFFF"/>
+<rect x="652.0" y="14.0" width="896.0" height="50.0" rx="4" fill="#EDE4F7" stroke="#333333" stroke-width="1.6"/>
+<text x="1100.0" y="49.0" font-family="Times New Roman, Times, Georgia, serif" font-size="32" font-weight="700" fill="#111111" text-anchor="middle">EcoTrack – Overall Architecture (Phase 1 + Phase 2)</text>
+<rect x="30.0" y="90.0" width="1262.8" height="295.0" rx="8" fill="#F7FAFE" stroke="#1E63B5" stroke-width="1.6"/>
+<text x="44.0" y="114.0" font-family="Times New Roman, Times, Georgia, serif" font-size="17" font-weight="700" fill="#1E63B5" text-anchor="start">IMAGE DATASETS  →  image processing</text>
+<rect x="1322.8" y="90.0" width="847.2" height="295.0" rx="8" fill="#F7FBF7" stroke="#2E7D32" stroke-width="1.6"/>
+<text x="1336.8" y="114.0" font-family="Times New Roman, Times, Georgia, serif" font-size="17" font-weight="700" fill="#2E7D32" text-anchor="start">NUMERICAL DATASETS  →  numerical processing</text>
+<rect x="44.0" y="126.0" width="195.8" height="94.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="141.9" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">TROPOMI NO₂</text>
+<text x="57.0" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Tropospheric NO₂ column</text>
+<text x="57.0" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">~1 km, daily</text>
+<text x="57.0" y="208.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="208.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">1,004 usable days</text>
+<path d="M141.9,220.0 L141.9,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="136.4,250.0 147.4,250.0 141.9,260.0" fill="#333333"/>
+<rect x="251.8" y="126.0" width="195.8" height="94.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="349.7" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">TROPOMI HCHO</text>
+<text x="264.8" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="276.8" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Formaldehyde (VOC proxy)</text>
+<text x="264.8" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="276.8" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">~1 km, daily</text>
+<path d="M349.7,220.0 L349.7,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="344.2,250.0 355.2,250.0 349.7,260.0" fill="#333333"/>
+<rect x="459.6" y="126.0" width="195.8" height="94.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="557.5" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">TROPOMI CO</text>
+<text x="472.6" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="484.6" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Total CO column</text>
+<text x="472.6" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="484.6" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">~1 km, daily</text>
+<text x="472.6" y="208.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="484.6" y="208.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">907 usable days</text>
+<path d="M557.5,220.0 L557.5,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="552.0,250.0 563.0,250.0 557.5,260.0" fill="#333333"/>
+<rect x="667.4" y="126.0" width="195.8" height="94.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="765.3" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">SRTM DEM</text>
+<text x="680.4" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="692.4" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Ground elevation</text>
+<text x="680.4" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="692.4" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">30 m</text>
+<path d="M765.3,220.0 L765.3,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="759.8,250.0 770.8,250.0 765.3,260.0" fill="#333333"/>
+<rect x="875.2" y="126.0" width="195.8" height="94.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="973.1" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Sentinel-2</text>
+<text x="888.2" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="900.2" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Red, NIR, SWIR bands</text>
+<text x="888.2" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="900.2" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">10–20 m, ~5-day</text>
+<path d="M973.1,220.0 L973.1,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="967.6,250.0 978.6,250.0 973.1,260.0" fill="#333333"/>
+<rect x="1083.0" y="126.0" width="195.8" height="94.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="1180.9" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">VIIRS Night Lights</text>
+<text x="1096.0" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1108.0" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Night-time brightness</text>
+<text x="1096.0" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1108.0" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">~500 m, monthly</text>
+<path d="M1180.9,220.0 L1180.9,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1175.4,250.0 1186.4,250.0 1180.9,260.0" fill="#333333"/>
+<rect x="44.0" y="260.0" width="403.6" height="111.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="245.8" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Quality Control</text>
+<text x="57.0" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Drop cloudy and low-sun pixels</text>
+<text x="57.0" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Keep days with enough clear coverage</text>
+<text x="57.0" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Remove rare spikes: each pixel vs its own history (IQR)</text>
+<rect x="459.6" y="260.0" width="403.6" height="111.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="661.4" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">CO Terrain Correction</text>
+<text x="472.6" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="484.6" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Adjust for ground height (hills hold less air above)</text>
+<text x="472.6" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="484.6" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Remove regional day-to-day swings</text>
+<text x="472.6" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="484.6" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Remove fixed patterns → only the moving city plume stays</text>
+<rect x="875.2" y="260.0" width="195.8" height="111.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="973.1" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Surface Indices</text>
+<text x="888.2" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="900.2" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Cloud-free seasonal</text>
+<text x="900.2" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">composite</text>
+<text x="888.2" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="900.2" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Vegetation (NDVI) and</text>
+<text x="900.2" y="359.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">built-up (NDBI) index</text>
+<rect x="1083.0" y="260.0" width="195.8" height="111.0" rx="5" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1180.9" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Night-Light Averaging</text>
+<text x="1096.0" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1108.0" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Monthly mean brightness</text>
+<text x="1096.0" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1108.0" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Cloudy months removed</text>
+<text x="1096.0" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1108.0" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Proxy for human activity</text>
+<rect x="1336.8" y="126.0" width="195.8" height="94.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1434.7" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">ERA5 Reanalysis</text>
+<text x="1349.8" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1361.8" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Wind, boundary layer, temp</text>
+<text x="1349.8" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1361.8" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">0.25°, hourly</text>
+<path d="M1434.7,220.0 L1434.7,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1429.2,250.0 1440.2,250.0 1434.7,260.0" fill="#333333"/>
+<rect x="1336.8" y="260.0" width="195.8" height="111.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1434.7" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Wind Preparation</text>
+<text x="1349.8" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1361.8" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">u, v wind at ~1 km height</text>
+<text x="1349.8" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1361.8" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Matched to satellite pass</text>
+<text x="1349.8" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1361.8" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">→ speed &amp; direction</text>
+<text x="1349.8" y="359.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1361.8" y="359.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">Used to align plumes</text>
+<rect x="1544.6" y="126.0" width="195.8" height="94.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1642.5" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">EDGAR v8</text>
+<text x="1557.6" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1569.6" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Sector emissions +</text>
+<text x="1569.6" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">profiles</text>
+<text x="1557.6" y="208.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1569.6" y="208.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">0.1°, annual</text>
+<path d="M1642.5,220.0 L1642.5,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1637.0,250.0 1648.0,250.0 1642.5,260.0" fill="#333333"/>
+<rect x="1544.6" y="260.0" width="195.8" height="111.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1642.5" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Inventory Ratios</text>
+<text x="1557.6" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1569.6" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">CO₂ : NOx by sector</text>
+<text x="1557.6" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1569.6" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Midday → annual factor</text>
+<text x="1557.6" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1569.6" y="342.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Comparison only</text>
+<rect x="1752.4" y="126.0" width="195.8" height="94.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1850.3" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">ODIAC</text>
+<text x="1765.4" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1777.4" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Fossil CO₂ inventory</text>
+<text x="1765.4" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1777.4" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">1 km, monthly</text>
+<path d="M1850.3,220.0 L1850.3,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1844.8,250.0 1855.8,250.0 1850.3,260.0" fill="#333333"/>
+<rect x="1752.4" y="260.0" width="195.8" height="111.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1850.3" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Unit Conversion</text>
+<text x="1765.4" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1777.4" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Carbon → CO₂</text>
+<text x="1765.4" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1777.4" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Comparison only</text>
+<rect x="1960.2" y="126.0" width="195.8" height="94.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="2058.1" y="151.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">OpenStreetMap</text>
+<text x="1973.2" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1985.2" y="174.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Roads, industrial land</text>
+<text x="1973.2" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1985.2" y="191.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Vector</text>
+<path d="M2058.1,220.0 L2058.1,259.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="2052.6,250.0 2063.6,250.0 2058.1,260.0" fill="#333333"/>
+<rect x="1960.2" y="260.0" width="195.8" height="111.0" rx="5" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="2058.1" y="285.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Land-Use Metrics</text>
+<text x="1973.2" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1985.2" y="308.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Road length per cell</text>
+<text x="1973.2" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1985.2" y="325.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Industrial share per cell</text>
+<path d="M661.4,385.0 L661.4,410.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M1746.4,385.0 L1746.4,410.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M661.4,410.0 L1746.4,410.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M1100.0,410.0 L1100.0,434.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1094.5,425.0 1105.5,425.0 1100.0,435.0" fill="#333333"/>
+<rect x="30.0" y="435.0" width="2140.0" height="144.0" rx="8" fill="#FFFCF2" stroke="#B58900" stroke-width="1.6"/>
+<text x="44.0" y="459.0" font-family="Times New Roman, Times, Georgia, serif" font-size="17" font-weight="700" fill="#B58900" text-anchor="start">SHARED PROCESSING  (image + numerical combined)</text>
+<rect x="44.0" y="471.0" width="516.0" height="94.0" rx="5" fill="#FFF6DA" stroke="#B58900" stroke-width="1.5"/>
+<text x="302.0" y="496.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Study Area &amp; 1 km Grid</text>
+<text x="57.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Highway corridor, 269 km²</text>
+<text x="57.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Divided into 268 cells of 1 km</text>
+<rect x="576.0" y="471.0" width="516.0" height="94.0" rx="5" fill="#FFF6DA" stroke="#B58900" stroke-width="1.5"/>
+<text x="834.0" y="496.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Wind–Satellite Pairing</text>
+<text x="589.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="601.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Each satellite day paired with its wind</text>
+<text x="589.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="601.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Calm days → find source · windy days → plume analysis</text>
+<rect x="1108.0" y="471.0" width="516.0" height="94.0" rx="5" fill="#FFF6DA" stroke="#B58900" stroke-width="1.5"/>
+<text x="1366.0" y="496.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Layers onto Cells (Phase 2)</text>
+<text x="1121.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1133.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Every layer resampled to the same 1 km cells</text>
+<text x="1121.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1133.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Monthly (Sentinel-2 seasonal)</text>
+<rect x="1640.0" y="471.0" width="516.0" height="94.0" rx="5" fill="#FFF6DA" stroke="#B58900" stroke-width="1.5"/>
+<text x="1898.0" y="496.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Feature Table (Phase 2)</text>
+<text x="1653.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1665.0" y="519.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">268 cells × 40 months = 10,720 rows</text>
+<text x="1653.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1665.0" y="536.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">17 features: tracers, weather, activity</text>
+<text x="1653.0" y="553.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1665.0" y="553.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Quality-checked and frozen</text>
+<path d="M1065.0,579.0 L1065.0,628.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1059.5,619.0 1070.5,619.0 1065.0,629.0" fill="#333333"/>
+<rect x="30.0" y="629.0" width="2070.0" height="282.0" rx="8" fill="#FFFBF6" stroke="#D9640F" stroke-width="1.6"/>
+<text x="44.0" y="653.0" font-family="Times New Roman, Times, Georgia, serif" font-size="17" font-weight="700" fill="#D9640F" text-anchor="start">EMISSION ESTIMATION  (Phase 1 – physics-based NO₂ inversion)</text>
+<rect x="44.0" y="665.0" width="312.0" height="111.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="200.0" y="690.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Locate Source</text>
+<text x="57.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Average of calm days: NO₂ piles up over its</text>
+<text x="69.0" y="730.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">source</text>
+<text x="57.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">Central Pune</text>
+<path d="M359.0,720.5 L387.0,720.5" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="378.0,715.0 378.0,726.0 388.0,720.5" fill="#333333"/>
+<rect x="390.0" y="665.0" width="312.0" height="111.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="546.0" y="690.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Align Plumes</text>
+<text x="403.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="415.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Rotate each day so the wind points one way,</text>
+<text x="415.0" y="730.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">then average</text>
+<text x="403.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="415.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Sum NO₂ across the plume → profile vs</text>
+<text x="415.0" y="764.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">distance</text>
+<path d="M705.0,720.5 L733.0,720.5" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="724.0,715.0 724.0,726.0 734.0,720.5" fill="#333333"/>
+<rect x="736.0" y="665.0" width="312.0" height="111.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="892.0" y="690.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">EMG Model + DE Fit</text>
+<text x="749.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="761.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Model: plume builds over city, decays</text>
+<text x="761.0" y="730.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">downwind</text>
+<text x="749.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="761.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Differential Evolution finds the best fit:</text>
+<text x="761.0" y="764.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">NO₂ amount (a), decay distance (x₀)</text>
+<path d="M1051.0,720.5 L1079.0,720.5" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1070.0,715.0 1070.0,726.0 1080.0,720.5" fill="#333333"/>
+<rect x="1082.0" y="665.0" width="312.0" height="111.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="1238.0" y="690.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">NOx Emission</text>
+<rect x="1092.0" y="701.0" width="292.0" height="23.0" rx="3" fill="#FFFFFF" stroke="#D9640F" stroke-width="0.8"/>
+<text x="1238.0" y="716.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111111" text-anchor="middle" font-style="italic">τ = x₀ / wind ;  E(NOx) = 1.32 · a / τ</text>
+<text x="1095.0" y="738.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1107.0" y="738.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">0.663 kg/s · lifetime 1.09 h</text>
+<path d="M1397.0,720.5 L1425.0,720.5" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1416.0,715.0 1416.0,726.0 1426.0,720.5" fill="#333333"/>
+<rect x="1428.0" y="665.0" width="312.0" height="111.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="1584.0" y="690.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">CO Sector Check</text>
+<text x="1441.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1453.0" y="713.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">CO does not decay: its downwind rise gives CO</text>
+<text x="1453.0" y="730.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">emission</text>
+<text x="1441.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1453.0" y="747.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">CO:NOx reveals the sector mix</text>
+<text x="1441.0" y="764.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1453.0" y="764.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">CO₂ : NOx ratio = 163</text>
+<path d="M1743.0,720.5 L1771.0,720.5" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1762.0,715.0 1762.0,726.0 1772.0,720.5" fill="#333333"/>
+<rect x="1774.0" y="665.0" width="312.0" height="111.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="1930.0" y="690.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Annual Fossil CO₂</text>
+<rect x="1784.0" y="701.0" width="292.0" height="23.0" rx="3" fill="#FFFFFF" stroke="#D9640F" stroke-width="0.8"/>
+<text x="1930.0" y="716.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111111" text-anchor="middle" font-style="italic">E(CO₂) = E(NOx) × ratio ÷ F</text>
+<text x="1787.0" y="738.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1799.0" y="738.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">F: midday view → annual average</text>
+<text x="1787.0" y="755.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1799.0" y="755.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">2.79 Mt CO₂/yr</text>
+<rect x="736.0" y="820.0" width="658.0" height="77.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="1065.0" y="845.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Spatial Map (Flux Divergence)</text>
+<text x="749.0" y="868.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="761.0" y="868.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">NO₂ flowing out vs in for each pixel, plus NO₂ lost → local emission</text>
+<text x="749.0" y="885.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="761.0" y="885.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">Hotspots: Pune, Pimpri-Chinchwad · corridor ≈ 21%</text>
+<rect x="1428.0" y="820.0" width="658.0" height="77.0" rx="5" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="1757.0" y="845.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Uncertainty &amp; Checks</text>
+<text x="1441.0" y="868.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1453.0" y="868.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Monte Carlo: calculation repeated 200,000× with varied inputs → 95% range</text>
+<text x="1441.0" y="885.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1453.0" y="885.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Methods tested on synthetic plumes · compared with EDGAR and ODIAC</text>
+<path d="M1238.0,776.0 L1238.0,819.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1232.5,810.0 1243.5,810.0 1238.0,820.0" fill="#333333"/>
+<path d="M1930.0,776.0 L1930.0,819.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1924.5,810.0 1935.5,810.0 1930.0,820.0" fill="#333333"/>
+<path d="M1065.0,911.0 L1065.0,960.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1059.5,951.0 1070.5,951.0 1065.0,961.0" fill="#333333"/>
+<path d="M1898.0,579.0 L1898.0,601.0 L2135.0,601.0 L2135.0,960.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="2129.5,951.0 2140.5,951.0 2135.0,961.0" fill="#333333"/>
+<text x="2127.0" y="619.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13" font-weight="700" fill="#B58900" text-anchor="end" font-style="italic">feature table</text>
+<rect x="30.0" y="961.0" width="2140.0" height="144.0" rx="8" fill="#F5FBFA" stroke="#00796B" stroke-width="1.6"/>
+<text x="44.0" y="985.0" font-family="Times New Roman, Times, Georgia, serif" font-size="17" font-weight="700" fill="#00796B" text-anchor="start">FINAL OUTPUT</text>
+<rect x="44.0" y="997.0" width="409.6" height="94.0" rx="5" fill="#E0F4F1" stroke="#00796B" stroke-width="1.5"/>
+<text x="248.8" y="1022.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">NOx Emission (city)</text>
+<text x="57.0" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">0.663 kg/s [0.620–0.715]</text>
+<text x="57.0" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="69.0" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Lifetime 1.09 h</text>
+<rect x="469.6" y="997.0" width="409.6" height="94.0" rx="5" fill="#E0F4F1" stroke="#00796B" stroke-width="1.5"/>
+<text x="674.4" y="1022.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Fossil CO₂ Emission</text>
+<text x="482.6" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="494.6" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">2.79 Mt/yr [95%: 1.79–4.36]</text>
+<text x="482.6" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="494.6" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Annual mean, Pune + PCMC</text>
+<rect x="895.2" y="997.0" width="409.6" height="94.0" rx="5" fill="#E0F4F1" stroke="#00796B" stroke-width="1.5"/>
+<text x="1100.0" y="1022.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Hotspot Map</text>
+<text x="908.2" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="920.2" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">Corridor ≈ 21% of city</text>
+<text x="908.2" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="920.2" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Central Pune, Pimpri-Chinchwad</text>
+<rect x="1320.8" y="997.0" width="409.6" height="94.0" rx="5" fill="#E0F4F1" stroke="#00796B" stroke-width="1.5"/>
+<text x="1525.6" y="1022.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Feature Table v2</text>
+<text x="1333.8" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1345.8" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">10,720 rows × 17 features</text>
+<text x="1333.8" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1345.8" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">0 missing · frozen</text>
+<rect x="1746.4" y="997.0" width="409.6" height="94.0" rx="5" fill="#F2F3F5" stroke="#6B7480" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="1951.2" y="1022.0" font-family="Times New Roman, Times, Georgia, serif" font-size="15.5" font-weight="700" fill="#111111" text-anchor="middle">Next: Phase 3</text>
+<text x="1759.4" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1771.4" y="1045.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Phase 1 → CO₂ labels</text>
+<text x="1759.4" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1771.4" y="1062.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">Phase 2 → model inputs</text>
+<text x="1759.4" y="1079.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="700" fill="#111111" text-anchor="start">•</text>
+<text x="1771.4" y="1079.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">ML experiments A–D</text>
+<path d="M1733.4,1044.0 L1743.4,1044.0" stroke="#333333" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<polygon points="1734.4,1038.5 1734.4,1049.5 1744.4,1044.0" fill="#333333"/>
+<rect x="30.0" y="1117.0" width="20.0" height="20.0" rx="3" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5"/>
+<text x="57.0" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="14" font-weight="400" fill="#111111" text-anchor="start">Image dataset</text>
+<rect x="170.7" y="1117.0" width="20.0" height="20.0" rx="3" fill="#E6F4E8" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="197.7" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="14" font-weight="400" fill="#111111" text-anchor="start">Numerical dataset</text>
+<rect x="337.2" y="1117.0" width="20.0" height="20.0" rx="3" fill="#E3F0FD" stroke="#1E63B5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="364.2" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="14" font-weight="400" fill="#111111" text-anchor="start">Processing step (dashed)</text>
+<rect x="548.8" y="1117.0" width="20.0" height="20.0" rx="3" fill="#FFF6DA" stroke="#B58900" stroke-width="1.5"/>
+<text x="575.8" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="14" font-weight="400" fill="#111111" text-anchor="start">Shared processing</text>
+<rect x="715.2" y="1117.0" width="20.0" height="20.0" rx="3" fill="#FFEFE0" stroke="#D9640F" stroke-width="1.5"/>
+<text x="742.2" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="14" font-weight="400" fill="#111111" text-anchor="start">Emission estimation</text>
+<rect x="894.6" y="1117.0" width="20.0" height="20.0" rx="3" fill="#E0F4F1" stroke="#00796B" stroke-width="1.5"/>
+<text x="921.6" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="14" font-weight="400" fill="#111111" text-anchor="start">Output</text>
+<rect x="990.2" y="1117.0" width="60.0" height="20.0" rx="3" fill="#FFFFFF" stroke="#888888" stroke-width="0.8"/>
+<text x="1020.2" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13" font-weight="400" fill="#111111" text-anchor="middle" font-style="italic">formula</text>
+<text x="2170.0" y="1132.0" font-family="Times New Roman, Times, Georgia, serif" font-size="13" font-weight="400" fill="#555555" text-anchor="end" font-style="italic">OCO-2 / OCO-3 not used · values after correction D19</text>
+</svg>

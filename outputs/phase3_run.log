@@ -1,0 +1,21 @@
+D:\EcoTrack\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+NO2 flux-divergence map (multi-year) ...
+IQR outlier filter (temporal, k=3.0): removed 0.09% of valid pixels
+  bootstrap x200 ...
+CO flux-divergence map (multi-year) ...
+  bootstrap x100 ...
+
+Labels v1: 1340 rows = 268 cells x 5 seasons -> D:\EcoTrack\data\processed\labels_v1.csv
+Rebuilt NO2 map equals Phase 1 map: True
+CO season totals between/within ratio: 0.49 (NO2 EMG: 2.8)
+Corridor share from cells: L-fd 20.7% (pixels 21.0%), L-co 14.3% (pixels 14.5%)
+label_fd: median 2374 t/km2/yr [p1 649, p99 4852], negative 0.0%, median rel. sd 8%, noise ceiling R2 0.97, spatial share 0.85
+label_co: median 2010 t/km2/yr [p1 -1019, p99 5203], negative 11.6%, median rel. sd 34%, noise ceiling R2 0.75, spatial share 1.00
+L-fd vs L-co cell pattern: {'pearson': 0.93, 'spearman': 0.93}
+Per-season pattern vs multi-year (r): {'2019-20': (0.99, 0.83), '2020-21': (0.98, 0.77), '2021-22': (0.99, 0.24), '2022-23': (0.99, 0.55), '2023-24': (0.99, 0.86)}
+Smoothing sensitivity: {'3px': {'fd_r_vs_main': 0.999, 'fd_corridor_share': 0.209, 'co_r_vs_main': 0.979, 'co_corridor_share': 0.145}, '7px': {'fd_r_vs_main': 0.999, 'fd_corridor_share': 0.206, 'co_r_vs_main': 0.986, 'co_corridor_share': 0.142}}
+Corridor totals, kt CO2/yr (midday): {'2019-20': (462.0, 487.6), '2020-21': (641.6, 487.6), '2021-22': (780.8, 487.6), '2022-23': (709.2, 487.6), '2023-24': (705.9, 487.6)}
+label_fd vs features (Spearman): [('no2', 0.911, 'LINK'), ('viirs_rad', 0.746, ''), ('road_total_km', 0.535, ''), ('ndbi', -0.454, ''), ('road_major_km', 0.43, ''), ('road_minor_km', 0.422, '')]
+label_co vs features (Spearman): [('no2', 0.793, ''), ('viirs_rad', 0.715, ''), ('road_total_km', 0.606, ''), ('road_minor_km', 0.506, ''), ('road_major_km', 0.475, ''), ('ndbi', -0.406, '')]
+vs inventories (reference): {'label_fd': {'ref_edgar_co2_t_km2_yr': 0.655, 'ref_odiac_co2_t_km2_month': 0.885}, 'label_co': {'ref_edgar_co2_t_km2_yr': 0.481, 'ref_odiac_co2_t_km2_month': 0.888}}

@@ -1,0 +1,39 @@
+IQR outlier filter (temporal, k=3.0): removed 0.09% of valid pixels
+Road source: OpenStreetMap
+Feature table v2: 10720 rows = 268 cells x 40 months, 17 features -> D:\EcoTrack\data\processed\feature_table_v2.csv
+Missing values per column: {}
+                                min        1%       50%       99%       max
+no2                       2.239e-05 2.838e-05  5.79e-05 9.525e-05 0.0001061
+co_norm                     0.03348   0.03436   0.04309   0.05118   0.05242
+hcho                      7.104e-05 0.0001287  0.000235 0.0003216 0.0003818
+ws850                         2.257     2.257     3.642     6.263     6.263
+wd850                          68.4      68.4     147.8     355.6     355.6
+blh_m                          1119      1119      1689      2953      2953
+frac_ese                          0         0    0.5844         1         1
+t2m_k                         296.5     296.5     301.2     308.2     308.8
+ssrd_j_m2                 2.152e+06 2.205e+06 2.873e+06 3.457e+06 3.457e+06
+viirs_rad                     1.893     3.003     17.93     47.13     62.86
+ndvi                         0.1299    0.1642    0.2929     0.494    0.5989
+ndbi                        -0.1562  -0.08394   0.02611     0.153    0.1899
+road_major_km                     0         0    0.7934     8.382     9.617
+road_mid_km                       0         0     1.078     6.432     8.202
+road_minor_km                     0         0     4.201      22.3     24.29
+road_total_km                     0         0     7.306     26.75     29.98
+industrial_frac                   0         0         0    0.8508    0.9711
+ref_edgar_nox_t_km2_yr       0.9571     2.661     25.58     34.36     34.37
+ref_edgar_co_t_km2_yr          5.69      14.4     181.1       347       347
+ref_edgar_co2_t_km2_yr        120.7     404.5      3793      7067      7067
+ref_odiac_co2_t_km2_month     54.12     119.8      1323      3038      3367
+Feature pairs with |Spearman| >= 0.8: [('wd850', 'frac_ese', -0.842), ('blh_m', 'ssrd_j_m2', 0.901), ('t2m_k', 'ssrd_j_m2', 0.804), ('road_minor_km', 'road_total_km', 0.934)]
+Spatial variance share: {'no2': 0.336, 'co_norm': 0.02, 'hcho': 0.025, 'ws850': 0.0, 'wd850': 0.0, 'blh_m': 0.0, 'frac_ese': 0.0, 't2m_k': 0.001, 'ssrd_j_m2': 0.0, 'viirs_rad': 0.885, 'ndvi': 0.969, 'ndbi': 0.969, 'road_major_km': 1.0, 'road_mid_km': 1.0, 'road_minor_km': 1.0, 'road_total_km': 1.0, 'industrial_frac': 1.0}
+OSM vs GRIP4: {'road_major_km': {'median_osm': 0.793, 'median_grip': 0.246, 'spearman': 0.84}, 'road_mid_km': {'median_osm': 1.078, 'median_grip': 0.878, 'spearman': 0.703}, 'road_minor_km': {'median_osm': 4.201, 'median_grip': 0.07, 'spearman': 0.588}, 'road_total_km': {'median_osm': 7.306, 'median_grip': 2.619, 'spearman': 0.781}}
+Spot check (2022-01, 8 random cells):
+ cell_id                   cluster       no2  co_norm      hcho  ws850  wd850  blh_m  frac_ese  t2m_k  ssrd_j_m2  viirs_rad   ndvi      ndbi  road_major_km  road_mid_km  road_minor_km  road_total_km  industrial_frac
+c002_023 C1_shivajinagar_kasarwadi 7.562e-05  0.04092 0.0001397  3.782  159.2   1230    0.5172  296.9  2.607e+06      52.83 0.2468 -0.006369           1.18        5.569          13.01          19.76                0
+c006_020 C1_shivajinagar_kasarwadi 6.507e-05  0.04138 0.0001845  3.782  159.2   1230    0.5172  296.9  2.607e+06      18.02 0.3998  -0.02946           2.02       0.6935          4.405          7.119                0
+c015_019                   C2_pcmc  6.11e-05  0.04052  0.000159  3.782  159.2   1230    0.5172  296.5  2.586e+06      26.64 0.3819  0.005271          2.124        2.104          2.946          7.174           0.2202
+c028_006          C3_dehu_talegaon 4.177e-05  0.03922 0.0002001  3.782  159.2   1230    0.5172  296.5  2.586e+06      3.736 0.2666    0.1206              0       0.7448          1.548          2.293                0
+c021_004          C3_dehu_talegaon 4.449e-05  0.03918 0.0001684  3.782  159.2   1230    0.5172  296.5  2.586e+06      5.484 0.3915  -0.01551         0.9167            0          2.304           3.22                0
+c022_003          C3_dehu_talegaon 4.419e-05  0.03915 0.0001804  3.782  159.2   1230    0.5172  296.5  2.586e+06      7.445 0.3835  -0.01752          2.178        1.073          1.653          4.904                0
+c008_024 C1_shivajinagar_kasarwadi 6.074e-05  0.04136 0.0001936  3.782  159.2   1230    0.5172  296.9  2.607e+06      12.62 0.4564  -0.06133              0            0          2.489          2.489                0
+c012_019 C1_shivajinagar_kasarwadi 6.039e-05  0.04033 0.0001868  3.782  159.2   1230    0.5172  296.9  2.607e+06      25.17 0.3646  -0.01877          6.724       0.9106          3.995          11.63                0

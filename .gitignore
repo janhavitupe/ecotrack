@@ -13,3 +13,9 @@ _netrc
 .dodsrc
 .urs_cookies
 images/
+
+# Review 2 deliverables (local only)
+review 2/
+
+# Project report in the university format (local only)
+docs/EcoTrack_Project_Report.docx

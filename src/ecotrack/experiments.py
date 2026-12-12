@@ -246,7 +246,7 @@ def perm_test(tab, h, n_perm, kind="rf", smoke=False, scheme=None, rows=None, se
         and test rows alike, so the group's maps stay realistic and only their alignment with the label
         is broken. Seasons: CO's seasonal structure is kept (row shuffling destroyed it and biased the
         temporal test). Spin: smoothness is kept (row shuffling made unrelated smooth maps look
-        informative: 8 false alarms in 12 tests on smooth null labels). Research log 2026-10-10."""
+        informative: 8 false alarms in 13 tests on smooth null labels). Research log 2026-10-10."""
         X = tab[feats].to_numpy(float, copy=True)  # writable: pandas may return a read-only view
         X[:, cols] = lookup.loc[pd.MultiIndex.from_arrays([src_cells, src_seasons])].to_numpy(float)
         p, y = oof(tab, h["label"], feats, scheme, kind, smoke, h.get("residual", False), X=X)
@@ -271,7 +271,7 @@ def perm_test(tab, h, n_perm, kind="rf", smoke=False, scheme=None, rows=None, se
         null = [score(seed + 1000 + r)[0] for r in range(n_perm)]
     k = int(np.sum(np.array(null) >= obs))
     return {"observed": obs, "null_mean": float(np.mean(null)), "null_sd": float(np.std(null)),
-            "null_max": float(np.max(null)), "effect": float(obs - np.mean(null)),
+            "null_max": float(np.max(null)), "null_scores": [float(v) for v in null], "effect": float(obs - np.mean(null)),
             "p_value": (1 + k) / (n_perm + 1), "significant": bool((1 + k) / (n_perm + 1) <= 0.05),
             "n_perm": n_perm, "model": kind, "scheme": scheme, "rows": rows}, p_obs
 
