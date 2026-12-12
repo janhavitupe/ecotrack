@@ -147,7 +147,7 @@ For each primary hypothesis:
 2. Refit **99 times** with G replaced by a **structured null version** that keeps its realistic structure but breaks its alignment with the label (same columns, model, splits and seed): scores s_1 … s_99.
    - **Spatial tests (H1, H2a, H3, H4): rotations.** G's maps are rotated about the emission source (alternating plain rotations and mirror-then-rotate, angles spread over 20–340°), with the same transform in every season, for training and test rows. A rotated map keeps its smoothness and its rings around the city; only its directions stop lining up with the label.
    - **Temporal test (H2b): season permutations** (below).
-   - **Why not shuffle rows:** a shuffled map loses its smoothness. On smooth random null labels, row shuffling gave 8 false alarms in 12 tests: unrelated smooth maps line up by chance, and shuffled ones never do (§10).
+   - **Why not shuffle rows:** a shuffled map loses its smoothness. On smooth random null labels, row shuffling gave 8 false alarms in 13 tests: unrelated smooth maps line up by chance, and shuffled ones never do (§10).
 3. **Effect** = s_obs − mean(s_r). **One-sided p** = (1 + number of s_r ≥ s_obs) ÷ 100. Rotations by different angles are not fully independent (with ~13 independent areas, only a handful of truly different rotations exist), so p-values near 0.05 are interpreted cautiously and effect sizes are always shown.
 **Exception, H2b (temporal):** shuffling rows would destroy CO's seasonal structure (an unfair null for a timing test). H2b instead uses **season permutations**: each row receives CO from the same cell in another season, using all 119 non-identity orders of the 5 seasons, so p = (1 + #null ≥ observed) ÷ 120.
 
@@ -165,7 +165,7 @@ For each primary hypothesis:
   | Smooth random maps (σ = 6 km, as smooth as L-fd) | H1, H2a, H3, H4 (rotation nulls) | **1 of 20 (5%)** |
   | Independent noise | H2b (season permutations) | **0 of 5** |
 
-  For comparison, row shuffling gave 8 of 12 (smooth maps) and 2 of 5 (H2b). Files: `outputs/phase5/permutation_test_calibration_*.json`.
+  For comparison, row shuffling gave 8 of 13 (smooth maps) and 2 of 5 (H2b). Files: `outputs/phase5/permutation_test_calibration_*.json`.
 
 **Robustness:** each primary effect is recomputed (9 shuffles) with ridge and XGBoost, with 10 and 20 km blocks, and without fold 3. It is called robust if its sign is the same in every variant.
 
@@ -200,7 +200,8 @@ For each primary hypothesis:
 | 2026-10-10 | Folds balanced by cell count | Random block assignment gave folds of 207–1,057 cells |
 | 2026-10-10 | Robustness at 10 and 20 km blocks; L-co interpreted mainly on the corridor | Added with the block result |
 | 2026-10-10 | **Decision rule replaced by group permutation tests (§7); hypotheses restated as "does group G add skill to a base model including geography"** | Smoke test on noise labels: the bootstrap rule gave 4 of 5, then 7 of 9 false alarms (real settings); a one-twin correction 2 of 9. Pre-freeze; no model had seen a real label |
+| 2026-10-11 | **Post-freeze correction (no rule changed):** the row-shuffle smooth-null count is **8 of 13** tests (8 of the 9 H2a/H3/H4 tests; the 4 H1 tests sat at p = 1.00), not "8 of 12" | Miscount found while drawing `outputs/phase5/figures/calibration_methods.png` from the run log |
 | 2026-10-10 | **Calibration passed:** rotation tests 1 of 20 false alarms on smooth nulls; H2b season permutations 0 of 5 on noise. Plan ready to freeze | Final check of the decision rule before any real result |
-| 2026-10-10 | **Spatial tests switched from row shuffling to rotations ("spin" nulls)** | On smooth random null labels (σ 6 km), row shuffling gave 8 false alarms in 12 tests (H1 stuck at p = 1.00): a shuffled map loses its smoothness, so the real smooth map wins by chance alignment. Pre-freeze; no model had seen a real label |
+| 2026-10-10 | **Spatial tests switched from row shuffling to rotations ("spin" nulls)** | On smooth random null labels (σ 6 km), row shuffling gave 8 false alarms in 13 tests (H1 stuck at p = 1.00): a shuffled map loses its smoothness, so the real smooth map wins by chance alignment. Pre-freeze; no model had seen a real label |
 | 2026-10-10 | H2b switched to season permutations; calibration extended to smooth random null maps | On noise labels the row-shuffled H2b gave p 0.10, 0.05, 0.10 (biased: shuffling destroys CO's seasonal structure). Smooth nulls test the spatial tests under realistic label smoothness |
 | 2026-10-10 | Before freezing, from an implementer's read-through: primary model (RF); four primary hypotheses H1–H4; precise spatial/temporal skill and N1 definitions; leave-one-season-out scores temporal skill only; PCMC hold-out descriptive (one area); fold-3 extrapolation handling; L-co experiment list; residual-target scope | Each gap would otherwise have become a choice made after seeing results |

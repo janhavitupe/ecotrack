@@ -1,7 +1,7 @@
 # EcoTrack — Findings to Date
 
 **Project:** Meteorology-informed multi-source satellite estimation of urban fossil-fuel CO₂, Shivajinagar → Talegaon Dabhade corridor, Pune
-**Author:** Janhavi Tupe · **Covers:** feasibility stage (G1–G4), Phase 1, and Phase 2 (in progress) — (NO₂ inversion, NOx → CO₂, inventory comparison, OCO check, TROPOMI CO sector constraint; all numbers after IQR outlier removal) · **Last updated:** 2026-09-24
+**Author:** Janhavi Tupe · **Covers:** feasibility stage (G1–G4), Phases 1–5 — (NO₂ inversion, NOx → CO₂, inventory comparison, OCO check, TROPOMI CO sector constraint, feature table v2, CO₂ labels v1, regional training grid, ML experiments & hypothesis tests) · **Last updated:** 2026-12-11
 
 This document collects every result so far in one place. Day-by-day detail is in
 [research_log.md](research_log.md), and the reasoning behind each design change is in
@@ -40,6 +40,15 @@ regenerated with the commands in §9.
     - The training area was enlarged to **2,894 cells** within 30 km (D22), giving **~13 independent areas** with 15 km cross-validation blocks (D23).
     - Every corridor value is identical on both grids.
     - The rules for the ML experiments (controls, splits, decision rule, predictions) are fixed in an analysis plan before any training.
+19. **Phase 5 (ML experiments, frozen plan, 151 min): NO₂ locates emissions beyond geography; activity layers and CO add nothing detectable; no feature predicts an unseen season.**
+    - **H4 (p = 0.02)** & **H3 (p = 0.04):** `no2` adds spatial skill to geography on the independent `L-co` label (+0.0305), and `D` predicts the distance-detrended `L-fd` residual (+0.1139), both consistent across Ridge, XGBoost, and 10/20 km blocks.
+    - **H1 (p = 0.63), H2a (p = 0.83), H2b (p = 0.80):** neither `co_norm` (space or LOSO time) nor the 8 human-activity layers add detectable skill beyond `geo + NO₂ + weather/HCHO` on `L-fd`.
+    - **Why these three are null (post-hoc, §4e):**
+        - geography + NO₂ already reach spatial R² 0.958 (ceiling 0.99);
+        - the leftover error tracks the activity layers at |ρ| ≤ 0.21 (best-case gain ≈ 0.0018 ≈ 1 null SD) and CO at ρ = 0.06;
+        - L-fd's time signal is just 5 city-wide multipliers, and CO's season means run against them (r = −0.29).
+    - **Temporal skill (corrected 2026-12-12):** in 15 km block CV, C's temporal R² of +0.762 (D +0.844) comes from recognising the season; a one-hot season ID scores the same (0.915 vs 0.920 with geography). On an unseen season (LOSO) every set is negative (C −0.991).
+    - **Out-of-area transfer:** `C` places the PCMC hotspot (spatial R² = 0.821 vs `N0` −6.730); adding activity layers (`D`) drops PCMC spatial R² to 0.443.
 
 ---
 
@@ -784,6 +793,47 @@ Full write-up: [phase4_report.md](phase4_report.md). Code: `grid.py` (regional m
 
 ---
 
+## 4e. Phase 5 — ML experiments, hypothesis tests, and ablation (2026-12-10)
+
+Full write-up: [phase5_report.md](phase5_report.md). Analysis plan (frozen): [phase5_analysis_plan.md](phase5_analysis_plan.md). Code: `src/ecotrack/experiments.py` → `outputs/phase5/results.json` (runtime 151.1 min).
+
+**Primary hypotheses (Random Forest, 99 spin nulls / 119 season orders):**
+
+| # | Tested group | Base / Label / Split | Observed | Null mean | Effect | *p* | Verdict & robustness |
+|---|---|---|---|---:|---:|---:|---|
+| **H1** | Activity layers (8) | geo + NO₂ + CO + weather/HCHO / L-fd / 15 km | 0.9569 | 0.9572 | −0.0004 | 0.63 | No detectable effect (sign flips) |
+| **H2a** | CO (`co_norm`) | geo + NO₂ / L-fd / 15 km | 0.9572 | 0.9585 | −0.0013 | 0.83 | No detectable effect (sign flips) |
+| **H2b** | CO (`co_norm`) | geo + NO₂ / L-fd / LOSO | −0.3416 | −0.1341 | −0.2075 | 0.80 | No detectable effect (sign flips) |
+| **H3** | All of D | none (residual target) / L-fd / 15 km | 0.7757 | 0.6618 | **+0.1139** | **0.04** | Significant (same sign in all 5 variants) |
+| **H4** | NO₂ (`no2`) | geo / L-co (corridor) / 15 km | 0.8290 | 0.7985 | **+0.0305** | **0.02** | Significant (same sign in all 4 variants) |
+
+**Why H1, H2a and H2b are null (post-hoc diagnostics, 2026-12-12; `python -m ecotrack.phase5_diagnostics` → `outputs/phase5/null_diagnostics.json`; no frozen result changed):**
+- **L-fd structure:** every cell's L-fd = fixed map × the same season multiplier (0.700, 0.972, 1.183, 1.075, 1.070; SD across cells 3 × 10⁻¹⁶); 94.2% of its variance is spatial.
+- **H1:** geography + NO₂ reach OOF spatial R² 0.958 (ceiling 0.99). Their cell-mean error correlates with the activity layers at ρ −0.21 (NDBI) to +0.19 (VIIRS). The best-case gain is 0.208² × 0.042 ≈ 0.0018, about one null SD (0.0014). The ~5 km label cannot reward 1 km road/industry detail, and rotated layers keep the same rings around the city.
+- **H2a:** only 14.7% of `co_norm` variance is between cells (NO₂ 85.8%); its map is ρ 0.86 with NO₂; its correlation with the leftover error is ρ +0.06 (best-case ≈ 0.0002).
+- **H2b:** LOSO has only 5 multipliers to predict. CO season means (0.0419, 0.0448, 0.0403, 0.0402, 0.0430) correlate with them at r = −0.29 (NO₂ +0.77). Adding CO turns the base model's temporal R² from +0.081 into −0.342: CO pushes held-out 2022-23 to 1.397 (true 1.075). Permuted CO already costs ~0.22 on average, because the tree uses it to tell seasons apart and then extrapolates wrongly.
+- **Block-CV temporal correction (RF, all cells):**
+
+  | Features | Spatial R² | Temporal R² |
+  |---|---:|---:|
+  | geography + NO₂ | 0.958 | 0.457 |
+  | + one-hot season ID | 0.960 | 0.915 |
+  | + `blh_m` (same value in every cell of a season) | 0.959 | 0.782 |
+  | + all of C | 0.959 | 0.920 |
+
+  C's block-CV "temporal skill" is season identification.
+
+**Descriptive 15 km block CV & transfer summary (Random Forest):**
+- **L-fd (`blocks15`, all cells / corridor):** `N0` R² 0.838 / 0.561; `N1` (shuffled) −0.171 / −1.322; `A` 0.825 / 0.753 (spatial 0.899, temporal −0.364); `B` 0.833 / 0.761; `C` 0.888 / 0.885 (temporal **0.762 / 0.905**); `D` **0.904 / 0.885** (spatial 0.908, temporal **0.844 / 0.925**, ceiling-normalised 0.914 / 0.913).
+- **Transfer splits (L-fd):** on corridor transfer, `C` reaches R² 0.956 (spatial 0.970) vs `D` 0.939 (0.941); on the descriptive PCMC hold-out, `N0` collapses (R² −2.828, spatial −6.730), `A` reaches spatial 0.757, `C` peaks at R² 0.780 (spatial **0.821**), and `D` drops to R² 0.665 (spatial 0.443).
+- **L-co (`blocks15`, corridor):** `N0` 0.756; `N1` −0.340; `A` 0.282 (spatial 0.565); `C` **0.675** (spatial 0.723, 90% of ceiling); `D` 0.564 (spatial 0.611).
+- **Ablation of D (`blocks15` ΔR²):** removing `NO2` drops R² most on L-fd (+0.0842) and second-most on L-co (+0.0724); removing `weather+HCHO` drops L-fd by +0.0357 and L-co by +0.1847; removing `night lights` (+0.0070), `roads` (+0.0023), `land cover` (+0.0017 / −0.0022 on L-co), or `industrial land` (+0.0006 / −0.0010 on L-co) has little or negative effect.
+
+![L-fd 15 km block CV](../outputs/phase5/figures/skill_label_fd.png)
+![L-co 15 km block CV](../outputs/phase5/figures/skill_label_co.png)
+
+---
+
 ## 5. Design decisions so far
 
 | # | Decision | Driven by |
@@ -856,7 +906,10 @@ Full reasoning for each is in [decisions.md](decisions.md).
 | L-co is noise-dominated away from the city | Regional L-co scores mostly reflect noise | L-co interpreted on the corridor |
 | OSM is a 2026 snapshot used for 2019–2024 | Roads/industry built after 2019 counted for all years | Stated assumption; static layers vary little at 1 km over 5 years |
 | CO, HCHO and weather barely vary between 1 km cells (spatial share ≤ 2%) | They can't help the model locate emissions, only time them | Documented before modelling (§4b); spatial CV in Phases 4–6 |
-| NDBI confused by dry bare soil | "Built-up" highest in rural C3; negative correlation with NO₂/VIIRS | Caveat for Experiment D; roads/industry/VIIRS are the reliable activity layers |
+| NDBI confused by dry bare soil | "Built-up" highest in rural C3; negative correlation with NO₂/VIIRS | Caveat for Experiment D; roads/industry/VIIRS are the reliable activity layers; confirmed in Phase 5 ablation (land cover slightly hurts L-co) |
+| Activity layers redundant at ~5 km label resolution | H1 null (*p* = 0.63); D degrades spatial transfer on corridor and PCMC vs C | Documented honestly in Phase 5; ~5 km TROPOMI labels cannot resolve 1 km road/industrial variations |
+| Leave-one-season-out (LOSO) temporal anomalies negative | All sets score −0.55 to −2.76 on held-out-season anomalies | L-fd's time signal is 5 city-wide multipliers; extreme seasons (2019-20 COVID, 2021-22) need extrapolation that trees cannot do |
+| Block-CV temporal R² is season identification | C/D's +0.76/+0.84 match a bare season ID (0.915 vs C 0.920, with geography) | Not reported as forecasting skill; temporal claims rest on LOSO (corrected 2026-12-12) |
 
 ---
 
@@ -866,8 +919,9 @@ Full reasoning for each is in [decisions.md](decisions.md).
 2. ~~Finish Phase 2~~ **Done (2026-10-04):** feature table v2 (OSM roads + industrial land, GRIP4 cross-check, correlation QA, SHA-256).
 3. ~~Phase 3 (labels)~~ **Built (2026-10-09):** labels v1, L-fd + L-co (D16, D21 await the guide; the primary label is a config switch).
 4. ~~Phase 4~~ **Done (2026-10-10):** regional grid (D22), model table, 15 km blocks (D23), splits; analysis plan written.
-5. **Freeze the analysis plan** (commit it), then **Phase 5:** Experiments A–D + controls exactly as planned.
-6. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
+5. ~~Phase 5~~ **Done (2026-12-10):** frozen analysis plan committed (`e243d7c`); Experiments A–D, controls, permutation tests (H1–H4), robustness checks, and ablation run (`outputs/phase5/results.json`).
+6. **Phase 6:** nested-CV hyperparameter tuning once on the best configuration (`D`, noting `C`'s transfer advantage) and final model/interpretation synthesis.
+7. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
 
@@ -910,6 +964,10 @@ python -m ecotrack.acquire.osm_pbf ; python -m ecotrack.features ; python -m eco
 Remove-Item Env:ECOTRACK_GRID
 # Illustrated progress report (docs/EcoTrack_Progress_Report.pdf)
 python -m ecotrack.progress_report
+# Phase 5 (ML experiments, permutation tests, ablation)
+python -m ecotrack.experiments
+# Phase 5 post-hoc diagnostics (why H1/H2a/H2b are null; block-CV temporal check)
+python -m ecotrack.phase5_diagnostics
 # Method tests
 python -m pytest
 ```
@@ -927,4 +985,6 @@ python -m pytest
 | Seasonal fits; CO flux-divergence map; annual-mean adjustment; Monte Carlo budget | `outputs/phase1/seasonal.json`, `co_divergence.json`, `temporal_adjust.json`, `mc_budget.json` |
 | Phase 1 results before IQR filtering (for comparison) | `outputs/phase1/v1_before_iqr/` |
 | Figures | `outputs/phase1/figures/` |
+| Phase 5 results, predictions, figures | `outputs/phase5/results.json`, `oof_predictions.csv`, `outputs/phase5/figures/` |
+| Phase 5 post-hoc null diagnostics | `outputs/phase5/null_diagnostics.json` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |

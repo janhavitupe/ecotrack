@@ -1,0 +1,155 @@
+{
+  "input": "model_table_v1_region.csv",
+  "lfd_structure": {
+    "season_multiplier": {
+      "2019-20": 0.7001,
+      "2020-21": 0.9723,
+      "2021-22": 1.1832,
+      "2022-23": 1.0747,
+      "2023-24": 1.0697
+    },
+    "multiplier_sd_across_cells": 2.889185316721339e-16,
+    "spatial_variance_share": 0.9418700288598795
+  },
+  "feature_maps": {
+    "no2": {
+      "spatial_share": 0.858,
+      "rho_cellmean_vs_Lfd": 0.964,
+      "rho_cellmean_vs_no2": 1.0
+    },
+    "co_norm": {
+      "spatial_share": 0.147,
+      "rho_cellmean_vs_Lfd": 0.79,
+      "rho_cellmean_vs_no2": 0.858
+    },
+    "hcho": {
+      "spatial_share": 0.504,
+      "rho_cellmean_vs_Lfd": 0.897,
+      "rho_cellmean_vs_no2": 0.958
+    },
+    "viirs_rad": {
+      "spatial_share": 0.947,
+      "rho_cellmean_vs_Lfd": 0.874,
+      "rho_cellmean_vs_no2": 0.882
+    },
+    "ndvi": {
+      "spatial_share": 0.947,
+      "rho_cellmean_vs_Lfd": -0.324,
+      "rho_cellmean_vs_no2": -0.303
+    },
+    "ndbi": {
+      "spatial_share": 0.938,
+      "rho_cellmean_vs_Lfd": -0.122,
+      "rho_cellmean_vs_no2": -0.153
+    },
+    "road_major_km": {
+      "spatial_share": 1.0,
+      "rho_cellmean_vs_Lfd": 0.321,
+      "rho_cellmean_vs_no2": 0.312
+    },
+    "road_total_km": {
+      "spatial_share": 1.0,
+      "rho_cellmean_vs_Lfd": 0.58,
+      "rho_cellmean_vs_no2": 0.586
+    },
+    "industrial_frac": {
+      "spatial_share": 1.0,
+      "rho_cellmean_vs_Lfd": 0.247,
+      "rho_cellmean_vs_no2": 0.237
+    }
+  },
+  "residual_after_geo_no2": {
+    "oof_spatial_r2": 0.9578820146384289,
+    "rho_with": {
+      "co_norm": 0.059,
+      "viirs_rad": 0.19,
+      "ndvi": 0.022,
+      "ndbi": -0.208,
+      "road_major_km": 0.183,
+      "road_mid_km": 0.094,
+      "road_minor_km": 0.156,
+      "road_total_km": 0.171,
+      "industrial_frac": 0.093
+    }
+  },
+  "blocks15_temporal": {
+    "geo+no2": {
+      "spatial_r2": 0.9578820146384289,
+      "temporal_r2": 0.4569960786362153
+    },
+    "geo+no2+season_id": {
+      "spatial_r2": 0.9604332902002408,
+      "temporal_r2": 0.915087153586892
+    },
+    "geo+no2+blh_m": {
+      "spatial_r2": 0.9591912542231112,
+      "temporal_r2": 0.7815092564277809
+    },
+    "geo+C": {
+      "spatial_r2": 0.959143248533953,
+      "temporal_r2": 0.9202151788687335
+    }
+  },
+  "spatial_share_season_features": {
+    "blh_m": 0.0,
+    "ws850": 0.0,
+    "t2m_k": 0.554,
+    "hcho": 0.504
+  },
+  "h2b": {
+    "season_mean_co_norm": {
+      "2019-20": 0.04186,
+      "2020-21": 0.04478,
+      "2021-22": 0.04034,
+      "2022-23": 0.0402,
+      "2023-24": 0.04299
+    },
+    "pearson_season_mean_vs_Lfd": {
+      "co_norm": -0.288,
+      "no2": 0.768,
+      "hcho": 0.611,
+      "blh_m": 0.761,
+      "ssrd_j_m2": 0.737
+    },
+    "within_cell_anomaly_corr_vs_Lfd": {
+      "co_norm": -0.198,
+      "no2": 0.68
+    },
+    "loso": {
+      "geo+no2": {
+        "temporal_r2": 0.08124892191608923,
+        "true_multiplier": {
+          "2019-20": 0.7,
+          "2020-21": 0.972,
+          "2021-22": 1.183,
+          "2022-23": 1.075,
+          "2023-24": 1.07
+        },
+        "predicted_multiplier": {
+          "2019-20": 0.827,
+          "2020-21": 1.111,
+          "2021-22": 0.917,
+          "2022-23": 1.096,
+          "2023-24": 1.118
+        }
+      },
+      "geo+no2+co_norm": {
+        "temporal_r2": -0.3416428467672459,
+        "true_multiplier": {
+          "2019-20": 0.7,
+          "2020-21": 0.972,
+          "2021-22": 1.183,
+          "2022-23": 1.075,
+          "2023-24": 1.07
+        },
+        "predicted_multiplier": {
+          "2019-20": 0.754,
+          "2020-21": 0.98,
+          "2021-22": 0.891,
+          "2022-23": 1.397,
+          "2023-24": 1.095
+        }
+      }
+    }
+  }
+}

@@ -356,3 +356,82 @@ This log is the raw material for the Methods chapter.
   - **Checkpointing:** every finished permutation test is saved to `outputs/phase5/results_partial.json`; a rerun with the same input SHA resumes and skips finished tests. The first version ran the robustness test before checking whether it was done, so resume saved no time; caught in review and fixed.
   - **Full end-to-end rehearsal** on noise labels with tiny models, after the rotation and season changes: all stages ran (5 primary, 21 robustness, descriptive, ablation, figures; exit 0, 3 min). All primaries were "no detectable effect" on noise; robustness signs flip at random (correct for noise).
   - **Resume tested:** "Resuming: 5 primary and 21 robustness tests already done".
+- **Correction:** the row-shuffle calibration on smooth nulls (2026-10-10) had **8 false alarms in 13 tests**: 8 of the 9 H2a/H3/H4 tests, while the 4 H1 tests sat at p = 1.00. The entry above says "8 of 12"; that was a miscount. The conclusion is unchanged. Corrected in the plan as a dated post-freeze amendment (no rule changed).
+- **Explanation figures** (`src/ecotrack/calibration_figures.py`, `outputs/phase5/figures/`; meaningless labels only):
+  - `calibration_data.png`: the real label vs the two fake-label types (noise; smooth σ 6 km), and night lights real / scrambled / rotated.
+  - `calibration_methods.png`: false-alarm rate and every p-value for each method. Compare scores 7/9; one twin 2/9; scramble on noise 2/25 (both H2b); scramble on smooth maps 8/13; rotate 1/20; season swap 0/5.
+  - `calibration_example.png`: one test opened up (H4, NO₂, on smooth fake label seed 1).
+    - Scrambled fakes scored 0.362–0.413 against real NO₂'s 0.492: real beats 19 of 19, p = 0.05, a false alarm.
+    - Rotated fakes scored 0.387–0.559: real beats 14 of 19, p = 0.30, correct.
+  - `perm_test` now also returns every null score (`null_scores`); output field only, no analysis change.
+- **Numeric example values** (`src/ecotrack/calibration_values.py` → `outputs/phase5/calibration_example_values.csv`, `calibration_example_scores.csv`): six example cells, season 2022-23.
+  - Real features and label: central Pune L-fd 5,064; PCMC industrial cell 3,572 (97% industrial); lowest −346.
+  - Fake labels (noise / smooth, seed 1).
+  - Night lights real / scrambled / rotated. The PCMC cell's rotated value comes from a cell at 18.8 km vs its own 18.6 km: same distance, wrong direction.
+  - The example test's 19 scrambled and 19 rotated fake scores against real NO₂ 0.492: scrambled max 0.413, so p = 0.05 (wrong); rotated 0.387–0.559, real beats 14 of 19, so p = 0.30 (right).
+
+## 2026-10-12
+- **Worked example per decision-rule version** (`src/ecotrack/calibration_walkthrough.py` → `outputs/phase5/calibration_walkthrough.json`; fake labels only; recomputed with the current shuffling code).
+  - Noise seed 2:
+    - **V1:** A −0.1218, B −0.0636, B−A +0.0582 [+0.037, +0.081], a false alarm.
+    - **V2** (one twin each): corrected −0.0161 [−0.067, +0.030], ok on this seed. It failed on seed 1 in the calibration (+0.052, significant).
+    - **V3** (H2b, rows scrambled): real −0.0634 beats all 19 fakes (−0.1154 to −0.0660), p = 0.05, a false alarm.
+    - **V4b** (seasons swapped): fakes −0.0776 to −0.0551, real beats 14 of 19, p = 0.30, ok.
+  - **V3a/V4a** from `calibration_example.json`.
+- Review 2 diagrams added (local, git-ignored folder): `12_srs_structure` (SRS sections, IEEE 830 / ISO 29148) and `13_requirement_analysis_model` (SRS §8: scenario, data, flow, behaviour, with requirement coverage).
+
+## 2026-10-14
+- **Live demo module** `src/ecotrack/demo.py` (for the guide's "working module" check): the real Phase 1 pipeline on the real data in about 17 s.
+  - Steps: load cube (1,004 days) → pair with ERA5 (187 calm, 781 windy) → source 18.485 N 73.855 E → rotate and build the line density → one EMG/DE fit (R² 0.998) → τ 1.09 h, E(NOx) 0.663 kg/s → × 163 ÷ F 1.21 = 2.80 Mt CO₂/yr. Matches `city_fit.json`; the Monte Carlo median is 2.79.
+  - `--boot 20` adds a quick 95% range (0.636–0.706 kg/s; the full run uses 200 refits: 0.620–0.715).
+  - Writes only to `outputs/demo/`. README updated.
+
+## 2026-10-19
+- **User/machine-perspective diagram of the ideal final product** (requested by the guide). Published as a private artifact page: https://claude.ai/artifact/CcgaijquQv9JLb5wkxkQXd. No analysis changed; all numbers come from existing files.
+  - Shows the planned tool: the user clicks a 1 km corridor cell and season; the machine locates the cell (lat/lon → UTM 43N → `c013_017`), runs the trained model on the saved 17-feature row, explains it by feature group, and adds wind, inventories and the 5-season trend. All heavy steps (download, QC, gridding, labels, training) run before any click, once per season.
+  - Worked example, Pimpri `c013_017`, 2022–23 (from `labels_v1.csv`, `feature_table_v2.csv`): L-fd annual 3,110 t CO₂/km²/yr (±154 1σ, scaled from the midday sd 188), rank 38 of 268; corridor total 0.58 Mt/yr. Percentiles among the 268 cells: night lights 98th, road length 93rd (20.4 vs median 7.3 km), industrial land 87th, NO₂ 82nd, NDVI 18th. EDGAR 5,169 and ODIAC ≈ 22,000 t/km²/yr (1,834/month × 12). Wind 850 hPa from 165° at 3.9 m/s, ESE share 0.53. Seasons 2019–20 → 2023–24: 2,026 / 2,814 / 3,424 / 3,110 / 3,095.
+  - The value shown is the Phase 3 label (the model's target); the model prediction slot fills after Phase 5. The app itself (click path and screen) is planned, not built.
+- **System architecture diagram** (guide's request): `docs/figures/system_architecture.svg` + `.png`, built by `python docs/figures/make_system_architecture.py` (plain SVG via `_svgkit`, Figma-importable). Two parts, as the guide asked:
+  - **What the user does:** open the map → select a grid cell + season → read the result → explore.
+  - **What the machine does**, every step from the selection to the output (M1–M12): receive the selection (lat/lon → UTM 43N → `c013_017`) → collect raw data → preprocess (cloud ≤ 0.3, SZA ≤ 70°, ≥ 50% coverage, IQR k = 3, CO terrain correction, S2 cloud mask) → pair with ERA5 wind → put on the 1 km grid → 17-number feature vector → physics estimate (EMG NOx 0.663 kg/s × 163 → 2.79 Mt/yr; flux divergence → cell 3,110) → Random Forest prediction → uncertainty → explanation → inventory comparison and 5-season trend → send the result.
+  - Footnote: in the working system M2–M8 run once per season for every cell and are saved, so a click returns in under a second. Dashed borders mark what is still to build (model: Phase 5; selection screen and output: the app).
+  - A first layered version (presentation / application / store layers) was replaced: not what the guide asked for. PNG rendered with headless Edge (Playwright's bundled browser is not installed).
+- **Cell-click flow diagram** (guide's request: once a cell is chosen on the finished dashboard, what happens inside the machine, headings only): `docs/figures/cell_click_flow.svg` + `.png`, built by `python docs/figures/make_cell_click_flow.py`. User clicks a cell → 1 Identify cell & date → 2 Fetch fresh data → 3 Quality control → 4 Pair with wind → 5 Map to 1 km grid → 6 Build feature vector → 7 Model prediction → 8 Uncertainty → 9 Explain drivers → 10 Compare & package → dashboard shows the result. Saved knowledge built in advance (pixel history 2019–24, static layers, trained model) feeds steps 3, 5, 7.
+  - Assumes the "as of today" design discussed today: fresh TROPOMI from GEE's near-real-time collection (`S5P/NRTI`, hours of latency), ERA5T about 5 days behind, estimate from all usable days of the current season so far, bootstrap range over days. Open point for the guide: the model would need training on monthly windows (monthly labels) to support this. Not yet a decision entry.
+
+## 2026-10-20
+- **Cell-click diagram redrawn for real time** (`docs/figures/cell_click_flow.svg` / `.png`, same script). It now starts with the user: open the dashboard → **pick a date** (today or a recent day) → click a cell → see the result. Inside the machine, all 12 steps run live at each click: read the request → check data availability (incl. today's pass) → fetch live satellite data (TROPOMI via Earth Engine) → fetch live weather → quality control → pair with wind → map to 1 km grid → feature vector (season start → chosen date) → model prediction → uncertainty → explain drivers → package the result (incl. today's NO₂ map). Saved knowledge (pixel history, static layers, trained model) feeds steps 5, 7, 9. Same open point as yesterday: the model needs training on monthly windows to support this.
+
+## 2026-10-29
+- **Project report in the SPPU university format** (modelled on a sample BE report): `docs/EcoTrack_Project_Report.docx`, 39 pages. It is git-ignored (local only). Chapters follow the sample: introduction, literature review, requirements, design and methodology (system architecture and real-time cell-click figures, every method with its equations), feasibility, risks and plan, results and expected outcomes, future enhancements; references and appendices (test cases with actual results for the method tests; dashboard tests still to be run). Contains 12 figures and 12 tables, all values taken from existing outputs. Team members, PRNs, guide, HoD, principal, department and college are yellow-highlighted placeholders. Phase 5 is described as in progress and the dashboard as planned. Built with a docx-js script kept in the session scratchpad; the table of contents was filled in through Word.
+
+## 2026-12-10
+- **Phase 5 run complete** (`python -m ecotrack.experiments`, 151.1 min; frozen inputs `model_table_v1_region.csv` SHA-256 `347dbb72…`). Outputs: `outputs/phase5/results.json`, `oof_predictions.csv`, `figures/skill_label_fd.png`, `figures/skill_label_co.png`.
+  - **Primary hypotheses (Random Forest, 99 spin nulls / 119 season orders):**
+    - **H1** (activity layers on geo + NO₂ + CO + weather/HCHO, L-fd 15 km): 0.9569 vs null 0.9572, effect −0.0004, p = 0.63 (**no detectable effect**; sign flips across robustness variants).
+    - **H2a** (CO on geo + NO₂, L-fd 15 km spatial): 0.9572 vs 0.9585, effect −0.0013, p = 0.83 (**no detectable effect**; sign flips).
+    - **H2b** (CO on geo + NO₂, L-fd LOSO temporal): −0.3416 vs −0.1341, effect −0.2075, p = 0.80 (**no detectable effect**; sign flips).
+    - **H3** (all of D on distance-detrended L-fd residual, 15 km): 0.7757 vs 0.6618, effect **+0.1139, p = 0.04** (**significant**; positive in all 5 robustness variants: ridge, xgb, 10/20 km, without fold 3).
+    - **H4** (NO₂ on geo, L-co corridor 15 km): 0.8290 vs 0.7985, effect **+0.0305, p = 0.02** (**significant**; positive in all 4 variants).
+  - **Descriptive highlights (RF, 15 km blocks):** L-fd `N0` 0.838, `N1` −0.171, `A` 0.825 (spatial 0.899, temporal −0.364), `B` 0.833, `C` 0.888 (temporal **+0.762**; corridor 0.956 / temporal +0.880), `D` **0.904** (spatial 0.908, temporal +0.844, ceiling-normalised 0.914). On PCMC hold-out: `N0` −2.828 (spatial −6.730), `A` spatial 0.757, `C` **0.780** (spatial **0.821**), `D` 0.665 (spatial 0.443). On L-co (corridor 15 km): `N0` 0.756, `N1` −0.340, `A` 0.282, `C` **0.675** (90% of ceiling), `D` 0.564.
+  - **Ablation (L-fd / L-co ΔR²):** `NO2` +0.0842 / +0.0724; `weather+HCHO` +0.0357 / +0.1847; `night lights` +0.0070 / +0.0194; `roads` +0.0023 / +0.0166; `land cover` +0.0017 / −0.0022; `industrial land` +0.0006 / −0.0010; `CO` +0.0043 / —.
+  - **Takeaway:** NO₂ genuinely locates emissions beyond geography (H4), weather + HCHO unlocks seasonal timing (`A` → `C`), CO has no 1 km ML skill (value stays in D12), and human-activity layers are redundant at the ~5 km resolution of `L-fd` (H1 null) and hurt out-of-area transfer to PCMC (`C` > `D`).
+
+## 2026-12-11
+- **Docs updated for Phase 5:** wrote `docs/phase5_report.md`; updated `docs/findings.md` (§1 item 19, §4e, §7, §8, §9), `README.md` (stage + report link), and `docs/research_log.md`. Ready for Phase 6 (nested-CV hyperparameter tuning on `D` per plan §5).
+
+## 2026-12-12
+- **Why H1, H2a and H2b are null: post-hoc diagnostics** (`src/ecotrack/phase5_diagnostics.py` → `outputs/phase5/null_diagnostics.json`; descriptive only, no frozen test, p-value or verdict changed).
+  - **L-fd is exactly rank-1:** each cell's L-fd ÷ its 5-season mean = 0.700, 0.972, 1.183, 1.075, 1.070 in every cell (SD 3 × 10⁻¹⁶); 94.2% of the variance is spatial. Its time signal is therefore 5 numbers.
+  - **H1:** geography + NO₂ give OOF spatial R² 0.958 on 15 km blocks (ceiling 0.99). Their cell-mean error correlates with the activity layers at ρ −0.208 (NDBI) to +0.190 (VIIRS). The best-case gain is 0.208² × 0.042 ≈ 0.0018, about 1 null SD (0.0014).
+  - **H2a:** `co_norm` spatial variance share is 14.7% (NO₂ 85.8%); its map is ρ 0.86 with NO₂; its correlation with the leftover error is ρ +0.06.
+  - **H2b:** CO season means correlate with the L-fd multipliers at r = −0.29 (NO₂ +0.77); the within-cell anomaly correlation is −0.20.
+    - LOSO base (geo + NO₂) temporal R² is +0.081. Adding CO gives −0.342; the held-out 2022-23 multiplier is predicted at 1.397 (true 1.075).
+    - Permuted CO averages −0.134, so any extra seasonal column already costs ~0.22.
+  - **Correction: block-CV temporal R² is season identification.** RF, `blocks15`, L-fd, temporal R²:
+    - geography + NO₂: 0.457;
+    - + one-hot season ID: **0.915**;
+    - + `blh_m` alone (spatial share 0.000): 0.782;
+    - + all of C: **0.920**.
+    - The 2026-12-10 takeaway "weather + HCHO unlocks seasonal timing" is withdrawn. On unseen seasons (LOSO) every set stays negative (C −0.991).
+- **Docs updated:** `docs/phase5_report.md` (summary item 5 corrected, new §1.1, §2.1 LOSO bullets, P3, appendix), `docs/findings.md` (item 19, §4e, limitations, §9 commands, output index).
