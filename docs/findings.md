@@ -834,6 +834,61 @@ Full write-up: [phase5_report.md](phase5_report.md). Analysis plan (frozen): [ph
 
 ---
 
+## 4f. Exploratory: processing CO and the activity layers (post-freeze, 2026-12-12)
+
+**Status: done (screen + tests X1–X5). Exploratory only; the frozen H1/H2a/H2b verdicts stay as they are.** Criteria were written to the research log before computing. Code: `src/ecotrack/explore_features.py` → `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`.
+
+**Screen.** A candidate passes if |ρ| ≥ 0.27 with what geography + NO₂ leave unexplained (L-fd cell means; OOF spatial R² 0.958, leftover share 0.042). That equals a best-case gain of about 0.003, roughly 2 null SDs of H1/H2a.
+
+| Candidate | What it is | ρ with L-fd leftover | Season r with L-fd multipliers | Screen |
+|---|---|---:|---:|---|
+| raw `co_norm` | Phase 5 feature | +0.059 | −0.288 | fail |
+| `dco` | CO minus each day's scene median (background removed) | +0.090 | +0.383 | fail (time now the right sign) |
+| `co_fd_season` | per-season CO flux divergence (wind-aware) | **+0.279** | **+0.864** (anomaly +0.03) | **pass** (time unconfirmed) |
+| `co_fd_multi` | multi-year CO flux divergence (= L-co share map) | **+0.273** | static | **pass** |
+| `co_no2_slope` | ΔCO/ΔNO₂ enhancement ratio (combustion type) | −0.208 | −0.051 | fail (ρ −0.52 with L-co leftover, but CO-based: circular) |
+| major roads, 1 / 3 / 5 km | box-smoothed | +0.183 / +0.263 / **+0.284** | static | 5 km **passes** |
+| all roads, 1 / 3 / 5 km | box-smoothed | +0.171 / +0.177 / +0.170 | static | fail on L-fd; ρ **+0.285** with the L-co corridor leftover at 5 km |
+| VIIRS, industrial land (3 / 5 km) | box-smoothed | ≤ +0.196 | static | fail |
+
+**What processing changes:**
+- **Background removal fixes CO's time direction, not its map.** For `dco`, the season-mean r flips from −0.29 to +0.38, but the spatial leftover ρ stays at 0.09.
+- **Wind-aware CO (flux divergence) is the only CO form with spatial information beyond NO₂.**
+- **Smoothing major roads to the label's ~5 km scale raises ρ** from 0.18 to 0.28.
+
+**Permutation tests X1–X5** (`src/ecotrack/explore_tests.py` → `outputs/exploratory/tests.json`). Same machinery as Phase 5: RF, 15 km blocks, 99 spin nulls / 119 season orders. "Base" = the same model without the feature.
+
+| Test | Base | With feature | Gain over base | Null mean | Effect | *p* | Reading |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **X1** `co_fd_multi` on geo + NO₂ (L-fd, spatial) | 0.9579 | **0.9686** | **+0.0107** | 0.9576 | +0.0110 | **0.01** | **Clear gain** (raw CO in H2a: −0.0013, *p* 0.83) |
+| X2 `co_fd_season` on geo + NO₂ (L-fd, spatial) | 0.9579 | 0.9611 | +0.0032 | 0.9587 | +0.0025 | 0.06 | Weak |
+| X3 `co_fd_season` on geo + NO₂ (L-fd LOSO, temporal) | 0.0812 | 0.1209 | +0.0397 | 0.0992 | +0.0217 | 0.11 | No longer harmful (raw CO: −0.34); not significant |
+| **X4** major roads 5 km on geo + C (L-fd, spatial) | 0.9591 | 0.9608 | +0.0017 | 0.9579 | +0.0029 | **0.01** | Real but tiny |
+| X5 all roads 5 km on geo + NO₂ (L-co corridor) | 0.8290 | 0.8310 | +0.0020 | 0.7969 | +0.0341 | 0.05 | **Not meaningful:** low *p* because rotated roads hurt the model |
+
+**Reading (exploratory; H1/H2a/H2b keep their frozen null verdicts):**
+- **CO becomes useful once it is processed with wind.** The multi-year CO flux-divergence map adds +0.011 spatial R², about 3 null SDs.
+- **Caveats for X1:** this map is the L-co share map, and it uses the same ERA5 wind as L-fd's construction. Part of the gain may be shared processing rather than independent information. It enters Phase 6 only as a labelled post-hoc experiment.
+- **Roads smoothed to 5 km help only marginally.**
+- **CO still cannot be shown to help with timing**, because there are only 5 seasons.
+
+**Construction-link check for X1 (2026-12-13; `src/ecotrack/explore_construction.py` → `outputs/exploratory/construction_check.json`; rule set in advance).** The CO map was rebuilt with other wind, keeping the same overpasses:
+
+| Variant | r with the 850 hPa map | Gain over base | *p* |
+|---|---:|---:|---:|
+| **C3** 850 hPa wind shuffled between overpasses | −0.03 | **−0.0024** | 0.59 |
+| C1 100 m wind | 0.994 | +0.0111 | 0.01 |
+| C2 10 m wind | 0.993 | +0.0109 | 0.01 |
+
+- **The pre-set rule is met.** The gain disappears when CO is paired with the wrong day's wind, so it comes from CO being carried downwind of its sources, not from the processing itself.
+- **C1/C2 carry little weight:** the wind direction is nearly identical at all three levels, so their maps are near-copies.
+- **Open caveat 1, same method as the label:** L-fd is also a flux-divergence product. An error that depends on the wind and affects both retrievals is not ruled out.
+- **Open caveat 2, the inventories don't back it** (`--inventory` → `inventory_check.json`): these inventories use no TROPOMI data or wind. What geography + NO₂ miss in them correlates with `co_fd_multi` at only ρ +0.01 (EDGAR CO), −0.08 (EDGAR CO₂) and −0.12 (ODIAC CO₂). With 5 km major roads the figures are +0.26, +0.17 and +0.28. EDGAR distributes emissions by roads and ODIAC by night lights, so their agreement with roads is partly built in.
+
+**Outcome:** `co_fd_multi` enters Phase 6 as a labelled post-hoc experiment, reported with both caveats.
+
+---
+
 ## 5. Design decisions so far
 
 | # | Decision | Driven by |
@@ -920,8 +975,9 @@ Full reasoning for each is in [decisions.md](decisions.md).
 3. ~~Phase 3 (labels)~~ **Built (2026-10-09):** labels v1, L-fd + L-co (D16, D21 await the guide; the primary label is a config switch).
 4. ~~Phase 4~~ **Done (2026-10-10):** regional grid (D22), model table, 15 km blocks (D23), splits; analysis plan written.
 5. ~~Phase 5~~ **Done (2026-12-10):** frozen analysis plan committed (`e243d7c`); Experiments A–D, controls, permutation tests (H1–H4), robustness checks, and ablation run (`outputs/phase5/results.json`).
-6. **Phase 6:** nested-CV hyperparameter tuning once on the best configuration (`D`, noting `C`'s transfer advantage) and final model/interpretation synthesis.
-7. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
+6. **Exploratory (done, §4f):** wind-aware multi-year CO (`co_fd_multi`) adds +0.011 spatial R² (X1, *p* = 0.01); 5 km major roads +0.0017 (X4). `co_fd_multi` passed the construction-link check (the gain vanishes with shuffled wind, *p* 0.59). EDGAR does not back it, so it goes into Phase 6 as a labelled post-hoc experiment with both caveats.
+7. **Phase 6:** nested-CV hyperparameter tuning once on the best configuration (`D`, noting `C`'s transfer advantage) and final model/interpretation synthesis.
+8. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
 
@@ -968,6 +1024,8 @@ python -m ecotrack.progress_report
 python -m ecotrack.experiments
 # Phase 5 post-hoc diagnostics (why H1/H2a/H2b are null; block-CV temporal check)
 python -m ecotrack.phase5_diagnostics
+# Exploratory processed-CO / smoothed-activity screen and permutation tests (§4f)
+$env:ECOTRACK_GRID="region"; python -m ecotrack.explore_features; python -m ecotrack.explore_tests; python -m ecotrack.explore_construction; python -m ecotrack.explore_construction --inventory
 # Method tests
 python -m pytest
 ```
@@ -987,4 +1045,5 @@ python -m pytest
 | Figures | `outputs/phase1/figures/` |
 | Phase 5 results, predictions, figures | `outputs/phase5/results.json`, `oof_predictions.csv`, `outputs/phase5/figures/` |
 | Phase 5 post-hoc null diagnostics | `outputs/phase5/null_diagnostics.json` |
+| Exploratory features, screen, tests (§4f) | `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`, `tests.json`, `tests.log`, `construction_check.json`, `inventory_check.json` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |

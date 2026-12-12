@@ -1,0 +1,5 @@
+X1 multi-year CO flux divergence, space (L-fd): observed 0.9686  null 0.9576 +- 0.0039  effect +0.0110  p = 0.01  (12.9 min)
+X2 seasonal CO flux divergence, space (L-fd): observed 0.9611  null 0.9587 +- 0.0013  effect +0.0025  p = 0.06  (11.3 min)
+X3 seasonal CO flux divergence, time (L-fd LOSO): observed 0.1209  null 0.0992 +- 0.0183  effect +0.0217  p = 0.11  (13.6 min)
+X4 major roads smoothed to 5 km, space (L-fd): observed 0.9608  null 0.9579 +- 0.0013  effect +0.0029  p = 0.01  (17.2 min)
+X5 all roads smoothed to 5 km, space (L-co corridor): observed 0.8310  null 0.7969 +- 0.0221  effect +0.0341  p = 0.05  (11.1 min)

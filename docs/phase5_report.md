@@ -79,6 +79,8 @@ This matches Phase 2 (CO's spatial share ≤ 2–4% at 1 km) and D12 (CO's job i
 
 C's temporal R² equals what a plain season label gives. So it shows **season identification**, not information that would carry over to a new season (C on LOSO: −0.991).
 
+**Follow-up (exploratory, post-freeze):** processed versions of CO (background-removed, wind-aware flux divergence, CO:NO₂ ratio) and activity layers smoothed to 5 km were screened and tested in [findings.md §4f](findings.md). Wind-aware multi-year CO adds +0.011 spatial R² (*p* = 0.01); 5 km major roads add +0.0017. Those results do not change the verdicts above.
+
 ---
 
 ## 2. Descriptive experiments (Random Forest, point estimates)
