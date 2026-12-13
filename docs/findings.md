@@ -889,6 +889,29 @@ Full write-up: [phase5_report.md](phase5_report.md). Analysis plan (frozen): [ph
 
 ---
 
+## 4g. Phase 6 — nested-CV tuning of D (2026-12-13)
+
+Settings fixed in plan amendment §9.1 before running. Code: `python -m ecotrack.tuning` → `outputs/phase6/tuning.json`. Setup: RF on D, L-fd; every outer fold of all four splits tuned on its training rows only (inner GroupKFold(5) on 15 km blocks); 20 settings; inner objective spatial R².
+
+**Chosen setting:** `min_samples_leaf` 1, `max_features` 1.0 in **all 12 outer folds** (the most flexible corner of the grid). Its inner gain over the frozen setting (5, 0.5) is +0.008 to +0.016 spatial R².
+
+| Split | Spatial R², all (frozen → tuned) | Spatial R², corridor cells | Temporal R² |
+|---|---|---|---|
+| 15 km blocks | 0.9080 → **0.9130** | 0.8765 → **0.8904** | 0.850 → 0.771 |
+| Corridor transfer | 0.9323 → **0.9395** | — | 0.933 → 0.898 |
+| PCMC hold-out | 0.4495 → **0.3216** | — | 0.820 → 0.848 |
+| Leave-one-season-out | 0.9336 → 0.9292 | — | −0.461 → **−1.078** |
+
+- **Tuning helps prediction for nearby, similar cells, and hurts extrapolation.** It gains +0.005 to +0.014 spatial R² on blocks and the corridor. It loses −0.128 on the PCMC hotspot, and unseen-season temporal R² drops from −0.46 to −1.08.
+- **Recommendation:** the frozen setting stays the main model and the tuned one is reported next to it (plan §5: tuning decides nothing).
+- **Reproducibility note** (`python -m ecotrack.tuning --scaler-check` → `outputs/phase6/scaler_check.json`):
+  - Phase 5 fitted the RF behind a StandardScaler; `tuning.py` does not. With the scaler, Phase 5's D is reproduced exactly (LOSO temporal −0.6863, corridor transfer R² 0.9385). Without it: −0.4605 and 0.9325.
+  - **Cause:** five D features (`ws850`, `wd850_sin/cos`, `blh_m`, `frac_ese`) are constant within every season. They split rows identically, so the tree's choice among them depends on rounding.
+  - **Consequence:** **D's LOSO temporal R² carries about ±0.2 of arbitrary noise.** Spatial scores move by ≤ 0.008.
+  - Tuned vs frozen above are like for like (both without the scaler).
+
+---
+
 ## 5. Design decisions so far
 
 | # | Decision | Driven by |
@@ -976,7 +999,10 @@ Full reasoning for each is in [decisions.md](decisions.md).
 4. ~~Phase 4~~ **Done (2026-10-10):** regional grid (D22), model table, 15 km blocks (D23), splits; analysis plan written.
 5. ~~Phase 5~~ **Done (2026-12-10):** frozen analysis plan committed (`e243d7c`); Experiments A–D, controls, permutation tests (H1–H4), robustness checks, and ablation run (`outputs/phase5/results.json`).
 6. **Exploratory (done, §4f):** wind-aware multi-year CO (`co_fd_multi`) adds +0.011 spatial R² (X1, *p* = 0.01); 5 km major roads +0.0017 (X4). `co_fd_multi` passed the construction-link check (the gain vanishes with shuffled wind, *p* 0.59). EDGAR does not back it, so it goes into Phase 6 as a labelled post-hoc experiment with both caveats.
-7. **Phase 6:** nested-CV hyperparameter tuning once on the best configuration (`D`, noting `C`'s transfer advantage) and final model/interpretation synthesis.
+7. **Phase 6 (started 2026-12-13):**
+   - plan amendment §9.1 written first (post-hoc features labelled; comparisons on spatial R²; tuning settings fixed);
+   - ~~nested-CV tuning of RF on `D`~~ **done (§4g):** tuning picks the most flexible setting in every fold. It gains +0.005 to +0.014 spatial R² nearby but loses 0.128 on PCMC and worsens unseen seasons, so the frozen setting stays the main model;
+   - then the secondary comparisons (C, D/C + `co_fd_multi`) and the interpretation package.
 8. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
@@ -1026,6 +1052,8 @@ python -m ecotrack.experiments
 python -m ecotrack.phase5_diagnostics
 # Exploratory processed-CO / smoothed-activity screen and permutation tests (§4f)
 $env:ECOTRACK_GRID="region"; python -m ecotrack.explore_features; python -m ecotrack.explore_tests; python -m ecotrack.explore_construction; python -m ecotrack.explore_construction --inventory
+# Phase 6 nested-CV tuning of D; scaler tie-break check (§4g)
+python -m ecotrack.tuning; python -m ecotrack.tuning --scaler-check
 # Method tests
 python -m pytest
 ```
@@ -1046,4 +1074,5 @@ python -m pytest
 | Phase 5 results, predictions, figures | `outputs/phase5/results.json`, `oof_predictions.csv`, `outputs/phase5/figures/` |
 | Phase 5 post-hoc null diagnostics | `outputs/phase5/null_diagnostics.json` |
 | Exploratory features, screen, tests (§4f) | `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`, `tests.json`, `tests.log`, `construction_check.json`, `inventory_check.json` |
+| Phase 6 tuning (§4g) | `outputs/phase6/tuning.json`, `tuning.log`, `folds/`, `scaler_check.json` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |

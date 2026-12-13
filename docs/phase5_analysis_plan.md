@@ -190,6 +190,33 @@ For each primary hypothesis:
 - Secondary comparisons are reported with their intervals, but labelled "secondary"; their significance is not claimed.
 - Feature importance (permutation importance on held-out blocks) is *descriptive*. Correlated features share importance (Phase 2 correlation QA).
 
+### 9.1 Post-freeze amendments
+
+Each amendment is dated, gives its reason, and was written before the run it affects. Frozen Phase 5 results and verdicts are unchanged. (An earlier post-freeze correction, the 8-of-13 miscount, is in §10.)
+
+**2026-12-13: written before any Phase 6 run**
+
+1. **Post-hoc features enter Phase 6 as labelled exploratory additions.**
+   - **What:** `co_fd_multi` (multi-year wind-aware CO flux divergence) and `road_major_km_5km` (major roads box-smoothed to 5 km).
+   - **Where they come from:** they were chosen *after* seeing Phase 5 results (findings §4f):
+     - screen thresholds set in advance;
+     - permutation tests X1 (+0.0107 spatial R², *p* = 0.01) and X4 (+0.0017, *p* = 0.01);
+     - a shuffled-wind control that removes X1's gain (*p* = 0.59);
+     - caveats: same flux-divergence method as the label; not supported by EDGAR/ODIAC.
+   - **How they are reported:** in Phase 6 they appear only in secondary comparisons (e.g. D vs D + `co_fd_multi`, C vs C + `co_fd_multi`), labelled post-hoc. They never replace the pre-registered D result, and H1/H2a/H2b keep their null verdicts.
+2. **Models are compared on spatial R² (cell means), not on pooled or block-CV temporal R².**
+   - **Why:** Phase 5 §1.1 showed that block-CV temporal R² is season recognition. A one-hot season ID gives 0.915, against 0.920 for geography + C. Pooled R² mixes that in.
+   - **Temporal skill** is judged only on leave-one-season-out.
+   - All metrics are still reported (§9, first rule).
+   - **"Best configuration" for tuning (§5) is unchanged:** D, by the frozen rule (largest pooled ΔR² over N0 on L-fd, 15 km blocks: D +0.0667, C +0.0498). Changing the target now would be choosing after seeing results.
+3. **Tuning details (§5 gave the rule but not the settings; fixed here before running):**
+   - **Model and label:** Random Forest on D, L-fd.
+   - **Nested CV:** every outer fold of every split (15 km blocks ×5, corridor transfer, PCMC hold-out, leave-one-season-out ×5) is tuned using its training rows only. The inner CV is GroupKFold(5) on `block_id`, so no outer test cell is ever seen during tuning.
+   - **Grid:** `min_samples_leaf` ∈ {1, 3, 5, 10, 20} × `max_features` ∈ {0.33, 0.5, 0.75, 1.0} (20 combinations). The frozen setting (5, 0.5) is in the grid.
+   - **Trees:** 200 per inner fit (only used to rank the settings); 500 for the outer refit; seed 42.
+   - **Inner objective:** spatial R² (cell means) on the inner held-out rows, per item 2.
+   - **Reporting:** tuned vs frozen settings on all four splits (all cells and corridor), plus the setting chosen in each outer fold. Tuning does not decide between experiments.
+
 ## 10. History of this plan (before freezing)
 
 | Date | Change | Reason |

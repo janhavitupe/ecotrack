@@ -544,3 +544,39 @@ This log is the raw material for the Methods chapter.
     - **ODIAC** (1 km, night-light based; 2,882 cells with data) agrees: `co_fd_multi` ρ **−0.117**, 5 km major roads **+0.283**.
     - Code: `python -m ecotrack.explore_construction --inventory` → `outputs/exploratory/inventory_check.json`.
   - **Verdict:** `co_fd_multi` goes into Phase 6 as a labelled post-hoc experiment. It is reported with both caveats: (1) same method as the label; (2) no support from EDGAR.
+- **Plan amendment §9.1 written before any Phase 6 run** (`docs/phase5_analysis_plan.md`):
+  1. `co_fd_multi` and `road_major_km_5km` enter Phase 6 only as labelled post-hoc secondary comparisons.
+  2. Models are compared on spatial R²; temporal skill is judged only on LOSO. "Best configuration" stays D by the frozen rule (pooled ΔR² over N0: D +0.0667, C +0.0498).
+  3. Tuning details fixed:
+     - nested CV on every outer fold of all 4 splits;
+     - inner GroupKFold(5) on `block_id`;
+     - grid `min_samples_leaf` {1, 3, 5, 10, 20} × `max_features` {0.33, 0.5, 0.75, 1.0};
+     - 200 inner / 500 outer trees;
+     - inner objective: spatial R².
+- **Phase 6 tuning code** (`src/ecotrack/tuning.py`; checkpoint per outer fold in `outputs/phase6/folds/`).
+  - **Smoke run** (20 trees, 2 settings, `outputs/phase6/smoke/`): the code runs end to end. Its numbers are not results.
+  - **Full run started** in the background, logging to `outputs/phase6/tuning.log`; about 2 hours expected.
+- **Phase 6 nested-CV tuning finished** (`outputs/phase6/tuning.json`, `tuning.log`; input SHA `347dbb72…` checked).
+  - **Runtime:** 490.7 min. One fold (LOSO 2022-23) took 466.8 min, almost certainly while the computer slept; every other fold took 2.0–2.4 min.
+  - **Chosen setting:** **`min_samples_leaf` 1, `max_features` 1.0 in all 12 outer folds** (the most flexible corner of the grid). Inner spatial R² gain over the frozen setting (5, 0.5): +0.008 to +0.016.
+  - **Outer scores, RF on D, L-fd (frozen → tuned):**
+
+    | Split | Spatial R², all | Spatial R², corridor | Pooled R² | Temporal R² |
+    |---|---|---|---|---|
+    | 15 km blocks | 0.9080 → **0.9130** | 0.8765 → **0.8904** | 0.9046 → 0.9047 | 0.850 → 0.771 |
+    | Corridor transfer | 0.9323 → **0.9395** | — | 0.9325 → 0.9333 | 0.933 → 0.898 |
+    | PCMC hold-out | 0.4495 → **0.3216** | — | 0.6643 → 0.6270 | 0.820 → 0.848 |
+    | LOSO | 0.9336 → 0.9292 | — | 0.8526 → 0.8125 | −0.461 → **−1.078** |
+
+  - **Reading:** tuning helps slightly when predicting nearby, similar cells: +0.005 spatial on blocks, +0.014 on corridor cells, +0.007 on corridor transfer. It **hurts extrapolation**: −0.128 spatial on PCMC, and temporal R² on unseen seasons drops from −0.46 to −1.08. The inner CV rewards fitting the training region more closely, which does not carry over to a new hotspot or a new season.
+  - **Recommendation:** keep the frozen setting as the main model; report the tuned one alongside it (plan §5: tuning is reported separately and decides nothing).
+  - **Reproducibility finding (scaler tie-break):**
+    - The frozen arm here gives slightly different numbers from Phase 5's D: corridor R² 0.9325 vs 0.9385; LOSO temporal −0.461 vs −0.686. Blocks: 0.9046 vs 0.9045.
+    - **Cause, tested:** Phase 5 put a StandardScaler in front of the RF; `tuning.py` does not. Five D features (`ws850`, `wd850_sin`, `wd850_cos`, `blh_m`, `frac_ese`) are constant within every season, so they split rows identically. The tree's choice among them depends on rounding.
+    - With the scaler, Phase 5 is reproduced exactly (LOSO −0.6863, corridor 0.9385). Without it, the tuning frozen arm is reproduced (−0.4605, 0.9325). Predictions differ by up to 529 t/km²/yr.
+    - **Consequences:**
+      - D's LOSO temporal R² carries about ±0.2 of arbitrary tie-break noise.
+      - Spatial and block scores barely move.
+      - Tuned vs frozen are compared like for like (both without the scaler).
+      - Frozen Phase 5 numbers are unchanged.
+  - The scaler test is reproducible: `python -m ecotrack.tuning --scaler-check` → `outputs/phase6/scaler_check.json` (same numbers). Docs updated: `findings.md` §4g, next steps, commands, output index; `README.md`.

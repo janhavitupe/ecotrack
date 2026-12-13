@@ -1,0 +1,1508 @@
+{
+  "label": "label_fd",
+  "set": "D",
+  "features": [
+    "no2",
+    "co_norm",
+    "ws850",
+    "wd850_sin",
+    "wd850_cos",
+    "blh_m",
+    "frac_ese",
+    "t2m_k",
+    "ssrd_j_m2",
+    "hcho",
+    "viirs_rad",
+    "ndvi",
+    "ndbi",
+    "road_major_km",
+    "road_mid_km",
+    "road_minor_km",
+    "road_total_km",
+    "industrial_frac"
+  ],
+  "grid": {
+    "min_samples_leaf": [
+      1,
+      3,
+      5,
+      10,
+      20
+    ],
+    "max_features": [
+      0.33,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "frozen": {
+    "min_samples_leaf": 5,
+    "max_features": 0.5
+  },
+  "smoke": false,
+  "trees": {
+    "inner": 200,
+    "outer": 500
+  },
+  "input_sha256": "347dbb72cf94c73e19c57554533f291ce595fd0c677bd39ba3903f4f94d0aff0",
+  "schemes": {
+    "blocks15": {
+      "chosen": {
+        "fold0": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9197917617669576
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9273122682254007
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9292249228011792
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9300585038616934
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.916533884813892
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9247797975519857
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9266654463782635
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.927799270362106
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9106818355129072
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9217077469807099
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9246148080651749
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9253987796232431
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9039703654825261
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9166403565657377
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9197708703768079
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9210841478043809
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8966955400053702
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9094891917896901
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9133063411989663
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9152212509594841
+            }
+          ]
+        },
+        "fold1": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8910010000629278
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9112638583513772
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9186098666770642
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9206974755102051
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8893723488938593
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9098331871666676
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9171958149782452
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.920168397468952
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.886559229807011
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.908571461479249
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9140273191930505
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9185612137975566
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8750409857171443
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9020520419495403
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.911425300668036
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9151109517026123
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8616355902958389
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.8926454950399993
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.903436224344693
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9086493950149351
+            }
+          ]
+        },
+        "fold2": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9038649988353678
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9160062559686899
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.919483099435948
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9203708127309833
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9016392771326941
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9156835650766311
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.919364272548457
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9203481172630358
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8980548389453176
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9137115766506791
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9182264934649234
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9193641626587429
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8929598078885909
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9095917072639687
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9157015895079939
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9168979324246673
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.885591149150157
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9055328471780176
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9116006727649052
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9139646416066559
+            }
+          ]
+        },
+        "fold3": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9104961270235968
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9175360167261986
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9189948941036471
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.919254459727197
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.907567266476023
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9156640182989167
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9182259174462348
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9177294857020905
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9045263275279659
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9138088768560158
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9159219601754053
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9162367745409483
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8985750200342468
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9094659857887246
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9123515350666438
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9134402023263658
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.891336091662461
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9040964445015084
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9079989737605267
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.909531007513175
+            }
+          ]
+        },
+        "fold4": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9075403562429831
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9205013308735945
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9252844279407052
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9261925399083392
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9039877685784525
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9208878274361665
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9252007350052307
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9259630105258151
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9037240288871594
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9190466662850286
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9236735261638291
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9248452467737681
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8968654309905439
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9148802001683581
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9204408816686068
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9219319834769881
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8927479627568371
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9095181542268884
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9161621131541646
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9170503793925242
+            }
+          ]
+        }
+      },
+      "tuned": {
+        "all": {
+          "r2": 0.9047182899041167,
+          "rmse": 359.7642021425228,
+          "mae": 256.6038757240615,
+          "spatial_r2": 0.9129861448659984,
+          "temporal_r2": 0.7707556431175593,
+          "n_rows": 14470
+        },
+        "corridor": {
+          "r2": 0.8948835042125917,
+          "rmse": 367.4613370848055,
+          "mae": 290.6303759682758,
+          "spatial_r2": 0.8904271556498984,
+          "temporal_r2": 0.9201267447835758,
+          "n_rows": 1340
+        }
+      },
+      "frozen": {
+        "all": {
+          "r2": 0.9046472271419032,
+          "rmse": 359.89833634749687,
+          "mae": 259.54376981280564,
+          "spatial_r2": 0.9080314373257592,
+          "temporal_r2": 0.8498134455139544,
+          "n_rows": 14470
+        },
+        "corridor": {
+          "r2": 0.8840847499779133,
+          "rmse": 385.87487500976357,
+          "mae": 307.37705262091674,
+          "spatial_r2": 0.8764829859407156,
+          "temporal_r2": 0.9271453758816615,
+          "n_rows": 1340
+        }
+      }
+    },
+    "corridor": {
+      "chosen": {
+        "corridor": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9098006442125219
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.921507697137137
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9252885263811823
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9270125815993124
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9065119250078717
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9194107882594869
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9232198689028173
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.925218105557052
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9032903089747302
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9157269030060452
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9205609501112033
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9231440191329966
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8963033587101686
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9105851375383183
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9161396717861765
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9185692153410462
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8865288068598814
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9031276416099157
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.909758481129525
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9121612712501971
+            }
+          ]
+        }
+      },
+      "tuned": {
+        "all": {
+          "r2": 0.9332508991767036,
+          "rmse": 292.81877774785926,
+          "mae": 237.95455779927104,
+          "spatial_r2": 0.939538489657754,
+          "temporal_r2": 0.8976344843267252,
+          "n_rows": 1340
+        },
+        "corridor": {
+          "r2": 0.9332508991767036,
+          "rmse": 292.81877774785926,
+          "mae": 237.95455779927104,
+          "spatial_r2": 0.939538489657754,
+          "temporal_r2": 0.8976344843267252,
+          "n_rows": 1340
+        }
+      },
+      "frozen": {
+        "all": {
+          "r2": 0.9324725003898588,
+          "rmse": 294.5211911197404,
+          "mae": 238.57242458483736,
+          "spatial_r2": 0.9323056231284143,
+          "temporal_r2": 0.9334177861540242,
+          "n_rows": 1340
+        },
+        "corridor": {
+          "r2": 0.9324725003898588,
+          "rmse": 294.5211911197404,
+          "mae": 238.57242458483736,
+          "spatial_r2": 0.9323056231284143,
+          "temporal_r2": 0.9334177861540242,
+          "n_rows": 1340
+        }
+      }
+    },
+    "pcmc": {
+      "chosen": {
+        "pcmc": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8632445790580213
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.8803892377780159
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.886034881619397
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.8894267534242923
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8577290602601912
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.8784909204994967
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.8846149587929366
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.8866781733169781
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8459585265791549
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.8730345971646402
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.8792525815761507
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.8827377776902235
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8365581906583873
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.8665865878006389
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.872631498859102
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.8760364449205799
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8165072125493653
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.856965187035576
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.8677297252724561
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.8706920202158765
+            }
+          ]
+        }
+      },
+      "tuned": {
+        "all": {
+          "r2": 0.6269566244713141,
+          "rmse": 407.7914805953901,
+          "mae": 325.0598776199685,
+          "spatial_r2": 0.3216256743032023,
+          "temporal_r2": 0.8482836404613567,
+          "n_rows": 315
+        },
+        "corridor": {
+          "r2": 0.6269566244713141,
+          "rmse": 407.7914805953901,
+          "mae": 325.0598776199685,
+          "spatial_r2": 0.3216256743032023,
+          "temporal_r2": 0.8482836404613567,
+          "n_rows": 315
+        }
+      },
+      "frozen": {
+        "all": {
+          "r2": 0.6643341284108973,
+          "rmse": 386.8228103941132,
+          "mae": 311.32706325590124,
+          "spatial_r2": 0.4495125738613026,
+          "temporal_r2": 0.8200530740750227,
+          "n_rows": 315
+        },
+        "corridor": {
+          "r2": 0.6643341284108973,
+          "rmse": 386.8228103941132,
+          "mae": 311.32706325590124,
+          "spatial_r2": 0.4495125738613026,
+          "temporal_r2": 0.8200530740750227,
+          "n_rows": 315
+        }
+      }
+    },
+    "loso": {
+      "chosen": {
+        "2019-20": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9185091229973287
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.928082151702822
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9329324036118201
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9344249519675003
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9143638144577233
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9261337465279311
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9312479966847315
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9330934649614568
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9113039376463816
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9239297114335783
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9297855587398673
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9314605670627704
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9031538318806711
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9181400383948883
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.92505863318025
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9279362221106523
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8944876297232319
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9132151147465956
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9206683887925173
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9233124996495967
+            }
+          ]
+        },
+        "2020-21": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9187026473181951
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9296769844403714
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.933547110201653
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9350377982481294
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9150842004536802
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9275530929649183
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9315146757778388
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9332100633794624
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9121235463432024
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9245202169217711
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9288266615195683
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9311438832293394
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9043796760918142
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.91951602119387
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9242642979928078
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9258734445319778
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8959887818033971
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.912509512395342
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.917623979351122
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9194071441425989
+            }
+          ]
+        },
+        "2021-22": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9137342179700887
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9231848594852288
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9271241207947498
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9283812290065525
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9099811578870538
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9208303100038058
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9249334572411967
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9265612324080131
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9061772291601179
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9190826635834507
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9229102349525574
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9242157947328834
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8999721656498533
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9135106755816064
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9184144822590665
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.920373232290008
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8919061997155147
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9068188104859856
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.912942152838591
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9146612167891084
+            }
+          ]
+        },
+        "2022-23": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9191860294756847
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.930985329115143
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9341030425017693
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9359889250408892
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9161139914260414
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9286551981314477
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9320543973958891
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9342464119706585
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9118035435042013
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.925571416663443
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9301684506997159
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9325207090489087
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9066979377756605
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.92072884408574
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9265174926578099
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9286139616558106
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8969851301929349
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9151893996951541
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9212461597286982
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.924143347276856
+            }
+          ]
+        },
+        "2023-24": {
+          "best": {
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "grid": [
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.9052747206497274
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9170160842344349
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9225644700150034
+            },
+            {
+              "min_samples_leaf": 1,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9241977551426245
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8998763113838513
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9148050592482853
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9202766123970121
+            },
+            {
+              "min_samples_leaf": 3,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9220785951179596
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.897127900651591
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9118290591375211
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.91768254427231
+            },
+            {
+              "min_samples_leaf": 5,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9198346952660565
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.890326244751375
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.9050514444178761
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9131641887943857
+            },
+            {
+              "min_samples_leaf": 10,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9153931926766143
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.33,
+              "inner_spatial_r2": 0.8816995328357418
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.5,
+              "inner_spatial_r2": 0.8984069028449356
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 0.75,
+              "inner_spatial_r2": 0.9077605209713254
+            },
+            {
+              "min_samples_leaf": 20,
+              "max_features": 1.0,
+              "inner_spatial_r2": 0.9106796457574456
+            }
+          ]
+        }
+      },
+      "tuned": {
+        "all": {
+          "r2": 0.8125178677115041,
+          "rmse": 504.65330033135,
+          "mae": 383.572055466472,
+          "spatial_r2": 0.9292223874645338,
+          "temporal_r2": -1.078425603134276,
+          "n_rows": 14470
+        },
+        "corridor": {
+          "r2": 0.6109512737779248,
+          "rmse": 706.932930508944,
+          "mae": 580.7638126412006,
+          "spatial_r2": 0.8880577697653125,
+          "temporal_r2": -0.9587342756317543,
+          "n_rows": 1340
+        }
+      },
+      "frozen": {
+        "all": {
+          "r2": 0.85255989094827,
+          "rmse": 447.52880877761095,
+          "mae": 338.9315491011016,
+          "spatial_r2": 0.9335959577462654,
+          "temporal_r2": -0.4604537073165389,
+          "n_rows": 14470
+        },
+        "corridor": {
+          "r2": 0.6897598825516431,
+          "rmse": 631.2845953028159,
+          "mae": 519.2407556304983,
+          "spatial_r2": 0.9034834306433827,
+          "temporal_r2": -0.5208893438866902,
+          "n_rows": 1340
+        }
+      }
+    }
+  },
+  "runtime_min": 490.73136289517083
+}
