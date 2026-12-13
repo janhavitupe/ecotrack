@@ -10,7 +10,8 @@ this was run. Descriptive only.
  (c) 1 km CO2 map from C's out-of-fold 15 km-block predictions; totals (<= 25 km, corridor; annual = / F)
      vs the label's own totals and the Phase 1 headline.
 
-    python -m ecotrack.interpret        (needs outputs/phase6/secondary/preds from ecotrack.secondary)
+    python -m ecotrack.interpret             (needs outputs/phase6/secondary/preds from ecotrack.secondary)
+    python -m ecotrack.interpret --scatter   (only add the predicted-vs-observed figure; no refit)
 Output: outputs/phase6/interpret/interpret.json and figures/
 """
 import json
@@ -177,6 +178,31 @@ def importance_figure(imp, figdir):
     fig.tight_layout(); fig.savefig(figdir / "importance_groups.png", dpi=200); plt.close(fig)
 
 
+def scatter_figure(tab, figdir):
+    """Proposal Phase 6 deliverable: predicted vs observed cell means (t CO2/km2/yr, midday) for C, D, D + fd
+    on 15 km blocks, corridor transfer and PCMC (saved out-of-fold predictions; no refit)."""
+    schemes = (("blocks15", "15 km blocks (all cells)"), ("corridor", "Corridor transfer"), ("pcmc", "PCMC hold-out"))
+    fig, axes = plt.subplots(len(SETS), len(schemes), figsize=(10, 9.6))
+    res = {}
+    for i, v in enumerate(SETS):
+        for j, (sch, title) in enumerate(schemes):
+            cf, ax = cell_frame(tab, np.load(pred_file(v, sch))), axes[i, j]
+            ax.scatter(cf.y_true, cf.p, s=3 if sch == "blocks15" else 9, color=BLUE, alpha=0.5, linewidths=0)
+            hi = float(max(cf.y_true.max(), cf.p.max())) * 1.05
+            ax.plot([0, hi], [0, hi], color=ORANGE, lw=1)
+            sp = E.r2(cf.y_true.to_numpy(), cf.p.to_numpy())
+            res[f"{v}|{sch}"] = {"spatial_r2": sp, "n_cells": int(len(cf))}
+            ax.set_title(f"{v} · {title}\nspatial R² {sp:.3f}  (n = {len(cf)})", fontsize=8, loc="left", color=INK)
+            ax.set_xlim(0, hi); ax.set_ylim(0, hi); ax.grid(color=GRID); ax.spines[["top", "right"]].set_visible(False)
+            ax.tick_params(labelsize=6)
+            if i == len(SETS) - 1:
+                ax.set_xlabel("Label L-fd, cell mean (t CO₂/km²/yr)", fontsize=7)
+            if j == 0:
+                ax.set_ylabel("Predicted, out-of-fold", fontsize=7)
+    fig.tight_layout(); fig.savefig(figdir / "pred_vs_obs.png", dpi=200); plt.close(fig)
+    return res
+
+
 def main():
     figdir = OUT / "figures"
     figdir.mkdir(parents=True, exist_ok=True)
@@ -192,11 +218,24 @@ def main():
     res["error_maps"] = error_maps(tab, figdir)
     print("error maps:", json.dumps(res["error_maps"], indent=1), flush=True)
     res["co2_map"] = co2_map(tab, figdir)
+    res["pred_vs_obs"] = scatter_figure(tab, figdir)
     print("totals:", json.dumps(res["co2_map"]["totals"], indent=1), flush=True)
     res["runtime_min"] = (time.time() - t0) / 60
     (OUT / "interpret.json").write_text(json.dumps(res, indent=2, default=float))
     print("wrote", OUT / "interpret.json", f"({res['runtime_min']:.1f} min)")
 
 
+def scatter_only():
+    """Add the predicted-vs-observed figure to an existing interpret.json without refitting."""
+    plt.rcParams.update({"figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "font.size": 9})
+    tab = pd.read_csv(E.TABLE).merge(pd.read_csv(EXTRA_CSV), on=["cell_id", "season"], how="left")
+    path = OUT / "interpret.json"
+    res = json.loads(path.read_text())
+    res["pred_vs_obs"] = scatter_figure(tab, OUT / "figures")
+    path.write_text(json.dumps(res, indent=2, default=float))
+    print(json.dumps(res["pred_vs_obs"], indent=1))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    scatter_only() if "--scatter" in sys.argv else main()

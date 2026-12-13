@@ -637,3 +637,8 @@ This log is the raw material for the Methods chapter.
   - Label vs Phase 1 headline: 2.61 vs 2.79 within 25 km, from 1 km smoothing across the 25 km edge.
 - **Figure fix before writing up:** the first raster used np.round on x.5 km centres. Banker's rounding merged neighbouring cells, so the maps showed gaps and doubled cells. Changed to floor and redrew the figures from the saved predictions; the numbers are identical (asserted).
 - **Docs:** findings §4i, item 20, limitations, next steps, reproduce commands, output index; README.
+- **Predicted-vs-observed scatter added** (`python -m ecotrack.interpret --scatter`, no refit). It is a proposal Phase 6 deliverable.
+  - Spatial R² values match secondary.json exactly.
+  - On 15 km blocks, all three sets level off at ~3,500–3,800 t/km²/yr for labels 3,500–4,700 (fold 3, the central-Pune peak), which confirms the extrapolation limit.
+- **Phase 6 report written:** `docs/phase6_report.md` (tuning, secondary comparisons, ablation, interpretation, assessment). Checked against Phase 5's ablation: activity groups 0.0006–0.007 pooled R². **Phase 6 complete.**
+- **Next:** Phase 7 (map uncertainty, sub-zone hotspot maps, negative control); viva guide chapter; report PDFs.

@@ -181,7 +181,7 @@ Drop in pooled R² when removing one feature group from full `D` (positive = rem
 
 ## 5. Next steps
 
-1. **Phase 6 (per plan §5):** run nested-CV hyperparameter tuning once on **D** (largest ΔR² over N0 on `L-fd` 15 km blocks: 0.9045 vs 0.8378) and build the final comparison & interpretation package (noting **C**'s stronger out-of-area transfer on corridor and PCMC splits). *Done 2026-12-13: tuning in findings §4g. Secondary comparisons are in §4h; most of C's transfer advantage over D comes from D's road layers.*
+1. **Phase 6 (per plan §5):** run nested-CV hyperparameter tuning once on **D** (largest ΔR² over N0 on `L-fd` 15 km blocks: 0.9045 vs 0.8378) and build the final comparison & interpretation package (noting **C**'s stronger out-of-area transfer on corridor and PCMC splits). *Done 2026-12-13: tuning in findings §4g. Secondary comparisons are in §4h; most of C's transfer advantage over D comes from D's road layers. Full Phase 6 write-up: [phase6_report.md](phase6_report.md).*
 2. **Guide review:** review Phase 5 outcomes alongside open design items D8/D11/D12/D16/D19/D21–D23.
 
 ## Appendix — Reproducibility

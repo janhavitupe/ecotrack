@@ -548,5 +548,43 @@
       }
     }
   },
-  "runtime_min": 11.275702361265818
+  "runtime_min": 11.275702361265818,
+  "pred_vs_obs": {
+    "C|blocks15": {
+      "spatial_r2": 0.8954145458421822,
+      "n_cells": 2894
+    },
+    "C|corridor": {
+      "spatial_r2": 0.9700124296039955,
+      "n_cells": 268
+    },
+    "C|pcmc": {
+      "spatial_r2": 0.8212106454673411,
+      "n_cells": 63
+    },
+    "D|blocks15": {
+      "spatial_r2": 0.9082064480076522,
+      "n_cells": 2894
+    },
+    "D|corridor": {
+      "spatial_r2": 0.9405223695880812,
+      "n_cells": 268
+    },
+    "D|pcmc": {
+      "spatial_r2": 0.4430061605891492,
+      "n_cells": 63
+    },
+    "D + fd|blocks15": {
+      "spatial_r2": 0.9437392580771555,
+      "n_cells": 2894
+    },
+    "D + fd|corridor": {
+      "spatial_r2": 0.9510002440204528,
+      "n_cells": 268
+    },
+    "D + fd|pcmc": {
+      "spatial_r2": 0.7415641690555128,
+      "n_cells": 63
+    }
+  }
 }

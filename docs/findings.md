@@ -1149,8 +1149,9 @@ Full reasoning for each is in [decisions.md](decisions.md).
      - NO₂ dominates importance; night lights are the one activity layer used;
      - D's error tracks road length at PCMC (ρ = +0.90; pre-set check passed);
      - C's out-of-fold 1 km map gives 2.63 Mt/yr within 25 km (label 2.61) but flattens the central-Pune peak;
-   - next: the Phase 6 report, a viva guide chapter, and regenerated report PDFs.
-8. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
+   - ~~Phase 6 report~~ **done:** [phase6_report.md](phase6_report.md), which adds the predicted-vs-observed scatter (`pred_vs_obs.png`) the proposal asks for. **Phase 6 complete.**
+8. **Phase 7 (next):** uncertainty for the 1 km map (label ceiling + seed spread + feature-set spread + Phase 1 Monte Carlo), sub-zone hotspot/residual maps, Nigdi/Dehu Road negative control; plus the viva guide chapter for Phases 5–6 and regenerated report PDFs.
+9. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
 
@@ -1227,5 +1228,5 @@ python -m pytest
 | Exploratory features, screen, tests (§4f) | `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`, `tests.json`, `tests.log`, `construction_check.json`, `inventory_check.json` |
 | Phase 6 tuning (§4g) | `outputs/phase6/tuning.json`, `tuning.log`, `folds/`, `scaler_check.json` |
 | Phase 6 secondary comparisons (§4h) | `outputs/phase6/secondary/secondary.json`, `secondary/preds/`, `outputs/phase6/secondary.log` |
-| Phase 6 interpretation (§4i) | `outputs/phase6/interpret/interpret.json`, `interpret/figures/` (importance, error maps, PCMC error vs roads, 1 km CO₂ map), `outputs/phase6/interpret.log` |
+| Phase 6 interpretation (§4i); report [phase6_report.md](phase6_report.md) | `outputs/phase6/interpret/interpret.json`, `interpret/figures/` (importance, error maps, PCMC error vs roads, 1 km CO₂ map, predicted vs observed), `outputs/phase6/interpret.log` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |
