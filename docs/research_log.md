@@ -642,3 +642,49 @@ This log is the raw material for the Methods chapter.
   - On 15 km blocks, all three sets level off at ~3,500–3,800 t/km²/yr for labels 3,500–4,700 (fold 3, the central-Pune peak), which confirms the extrapolation limit.
 - **Phase 6 report written:** `docs/phase6_report.md` (tuning, secondary comparisons, ablation, interpretation, assessment). Checked against Phase 5's ablation: activity groups 0.0006–0.007 pooled R². **Phase 6 complete.**
 - **Next:** Phase 7 (map uncertainty, sub-zone hotspot maps, negative control); viva guide chapter; report PDFs.
+
+### 2026-12-13: Phase 7 started (plan written and committed before any computation)
+- **Plan:** `docs/phase7_plan.md`, committed as `aa0878f`. A §7 amendment was then added before running: pair separation from OpenStreetMap positions; the rule for when the prediction holds, fails or is not testable; 290 = the top 10% rounded up; ddof = 1.
+- **Plan contents:**
+  1. Ridge / RF / XGBoost on C and D (spatial R², 3 spatial splits);
+  2. zone uncertainty budget: RSS of the Phase 1 MC common scale (0.230), label sampling, ML reconstruction, model choice and seed, with a lognormal 95% range;
+  3. hotspot overlap, with the rule Jaccard ≥ 0.6;
+  4. waypoint negative control (traffic Nigdi and Dehu Road vs industrial Dapodi, Kasarwadi and Akurdi). Distance-detrended 3 × 3-cell residuals; only pairs ≥ 5 km apart count, because the label resolution is ~5 km.
+- **Before running:** Nigdi–Akurdi is ~1.8 km apart, so that pair is expected to be unresolvable.
+- **Deferred:** SAFAR/MPCB (no station data in the repository).
+- **Decided:** the U-Net stretch model is not pursued (5 seasons, ~5 km labels).
+- **Code:** `src/ecotrack/phase7.py`.
+- **Results (`outputs/phase7/phase7.json`):**
+  - **Validation:** C ≥ D on transfer for Ridge, RF and XGBoost (holds; PCMC gap 0.38–0.56). "Ridge lower on blocks" was wrong: Ridge on C is 0.909, equal to XGBoost and above RF (0.895).
+  - **Budget:** U1 (0.230) dominates every zone (holds).
+    - ≤ 25 km: C 2.632 Mt [1.710–4.051] vs label 2.610.
+    - Corridor: 0.560 [0.365–0.860].
+    - "ML terms matter only in C2" was wrong: the largest ML term is in C3 (U3 0.178); in C2 it is 0.080.
+    - U2 correlated vs independent bounds: ~0.08 vs ~0.008. U5 ≤ 0.001.
+  - **Hotspots (rule Jaccard ≥ 0.6):** C 0.534 (fails), D 0.611, D + fd 0.657. C moves hotspot cells west and into PCMC (48 vs 36 in C2).
+  - **Negative control: fails.**
+    - Resolvable pairs: 4 of 6. Traffic is lower in 1/4 (label) and 0/4 (C).
+    - Group means: label traffic 1,548 vs industrial 1,348.
+    - Unresolvable: Nigdi–Akurdi 1.8 km, Dehu Road–Akurdi 4.7 km.
+    - Post-hoc reasons: NOx-based label; the residual marks the PCMC ridge.
+    - L-co ÷ L-fd is highest at Nigdi 0.96 and Shivajinagar 0.94 (descriptive only).
+- **Figure fixes, display only (numbers unchanged):**
+  - per-cell uncertainty colour scale capped at 100%: 364 rural cells exceed it (label ≤ 593);
+  - budget legend moved; validation legend moved.
+- **Docs:** `docs/phase7_report.md`; findings §4j, item 21, limitations, next steps, reproduce, output index; decisions D24 (map model C, U-Net not pursued, SAFAR/MPCB deferred); README.
+
+### 2026-12-13: ML completeness review; two plan items closed late; ML guide chapter
+- **Review:** checked every Phase 5–7 requirement in the proposal and the frozen plan against the outputs.
+- **Two plan items had never been reported:**
+  - plan §4.2: "Ridge is shown for fold 3";
+  - plan §4.2 / §9: block-bootstrap intervals on the descriptive scores.
+- **Both closed with no new training** (`src/ecotrack/ml_closeout.py` → `outputs/phase7/ml_closeout.json`).
+- **Fold 3, the 139 rows above the training maximum** (4,615; mean label 4,943). Prediction ÷ label: Ridge 0.81, RF 0.79, XGBoost 0.82 (C; D 0.82 / 0.79 / 0.81).
+  - **Correction:** Ridge, which can extrapolate, stays as low as RF. So the peak flattening is not only a tree limit, as Phase 6 §4.3/4.4 and findings §4i said; the features rise less steeply than the label.
+  - Wording corrected in phase6_report.md, findings §4i, and the limitations row.
+- **Intervals (1,000 block resamples):**
+  - 15 km blocks: N0 0.890 [0.795, 0.935], A 0.899 [0.834, 0.927], B 0.891 [0.829, 0.922], C 0.895 [0.836, 0.930], D 0.908 [0.852, 0.937].
+  - Corridor transfer: C 0.970 [0.918, 0.988], D 0.941 [0.854, 0.973].
+  - The intervals of A–D overlap, consistent with point estimates only.
+- **Still open, outside the ML:** SAFAR/MPCB (no station data); the guide's sign-off.
+- **New guide chapter:** `docs/guide/15_machine_learning.md`, the full ML record (data, models, splits, metrics, rule calibration, Phases 5–7 results, the completeness checklist, viva Q&A). Added to the guide index.

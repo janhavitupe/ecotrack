@@ -61,6 +61,11 @@ regenerated with the commands in §9.
       - NO₂ carries the model (permutation drop 0.75 in C);
       - D's PCMC error rises with road length (ρ = +0.90), which confirms the road explanation;
       - C's out-of-fold 1 km map totals 2.63 Mt CO₂/yr within 25 km (label 2.61), but it flattens the central-Pune peak.
+21. **Phase 7 (2026-12-13): the map carries the Phase 1 uncertainty, and it cannot separate traffic from industry.**
+    - **Uncertainty:** C's 1 km map gives 2.63 Mt CO₂/yr [95%: 1.71–4.05] within 25 km and 0.56 [0.37–0.86] for the corridor. The Phase 1 common-scale term (23%) dominates every zone; the ML step adds little except at Dehu Road–Talegaon (17.8%).
+    - **Validation:** C beats D on transfer with Ridge, Random Forest and XGBoost.
+    - **Hotspots:** C's hotspots overlap the label's less (Jaccard 0.53, below the 0.6 bar) than D + fd's (0.66).
+    - **Negative control fails:** after removing distance, traffic waypoints are not lower than industrial ones (1 of 4 resolvable pairs in the label, 0 of 4 in C). An NO₂-based label sees traffic NOx too.
 
 ---
 
@@ -1041,11 +1046,70 @@ Fixed in plan §9.1 item 5 before running. Code: `python -m ecotrack.interpret` 
 - **The map misplaces the peak:**
   - C under-predicts the central-Pune peak by up to ~0.8 kt/km²/yr: label peak ~3.7, C ~3.0.
   - It over-predicts to the west (easting 360–370 km); the errors cancel in the totals.
-  - The under-prediction is the extrapolation limit flagged before the run (plan §4.2: fold 3 holds the peak, and trees can't predict above their training maximum).
+  - The under-prediction sits in fold 3, the block flagged before the run (plan §4.2). It is **not only a tree limit** *(corrected 2026-12-13, `ml_closeout.json`)*: on the 139 fold-3 rows above every training label, Ridge predicts 0.81 of the label, against RF 0.79 and XGBoost 0.82. Even a linear model that can extrapolate stays low, so the features (smooth NO₂) rise less steeply than the label at the peak.
   - The straight edges in the difference map are the 15 km block boundaries.
 - **Label vs Phase 1 headline:** the label totals 2.61 Mt/yr within 25 km, against the Phase 1 headline of 2.79 (−6.5%).
   - The label is the same inversion spread over 1 km cells with ~5 km smoothing, which moves some mass across the 25 km edge (the 30 km grid holds 3.06).
   - So this is a construction difference, not a model error, and not an independent check (plan §9.1 item 5).
+
+## 4j. Phase 7 — validation, uncertainty, hotspots, negative control (2026-12-13)
+
+**Setup:**
+- Every rule was fixed in [phase7_plan.md](phase7_plan.md) before any computation (commit `aa0878f`; the §7 amendment was added before the run).
+- Code: `python -m ecotrack.phase7` → `outputs/phase7/phase7.json`, `figures/`.
+- Full write-up: [phase7_report.md](phase7_report.md).
+
+**1. Validation across models** (spatial R²; C / D):
+
+| Split | Ridge | Random Forest | XGBoost |
+|---|---|---|---|
+| 15 km blocks | 0.909 / 0.912 | 0.895 / 0.908 | 0.909 / 0.913 |
+| Corridor transfer | 0.959 / 0.937 | 0.970 / 0.941 | 0.972 / 0.943 |
+| PCMC hold-out | 0.778 / 0.395 | 0.821 / 0.443 | 0.840 / 0.282 |
+
+- **C ≥ D on transfer for every model type: holds** (pre-set expectation).
+- **"Ridge lower on blocks": wrong.** Ridge on C = 0.909, equal to XGBoost and above Random Forest.
+
+**2. Uncertainty budget of C's zone totals** (annual Mt CO₂/yr; RSS of U1 Phase 1 MC 0.230, U2 label sampling (correlated bound), U3 ML reconstruction, U4 model choice, U5 seed; lognormal 95%):
+
+| Zone | Label | C [95%] | U2 | U3 | U4 | RSS |
+|---|---|---|---|---|---|---|
+| C1 Shivajinagar–Kasarwadi | 0.257 | 0.238 [0.154–0.370] | 0.071 | 0.072 | 0.013 | 0.251 |
+| C2 PCMC | 0.159 | 0.172 [0.110–0.268] | 0.072 | 0.080 | 0.023 | 0.255 |
+| C3 Dehu Road–Talegaon | 0.127 | 0.150 [0.089–0.253] | 0.086 | **0.178** | 0.020 | 0.304 |
+| Corridor | 0.543 | **0.560 [0.365–0.860]** | 0.075 | 0.031 | 0.018 | 0.244 |
+| ≤ 25 km | 2.610 | **2.632 [1.710–4.051]** | 0.087 | 0.008 | 0.007 | 0.246 |
+| 30 km grid | 3.063 | 3.150 [2.032–4.882] | 0.095 | 0.028 | 0.009 | 0.251 |
+
+- **U1 dominates every zone: holds.** U5 (seed) ≤ 0.001.
+- **"ML terms matter only in C2": wrong.** They matter most in **C3** (U3 0.178: C over-predicts the far, low-emission end).
+- **Agreement with Phase 1:** ≤ 25 km, 2.63 [1.71–4.05] vs the Phase 1 headline 2.79 [1.79–4.36]. Consistent, but not independent.
+- **Per-cell relative 1σ (median):** 0.27 in hotspots, 0.26 in the corridor, 0.34 over all cells. 364 rural cells exceed 100% (label ≤ 593 t/km²/yr).
+
+**3. Hotspots** (top 290 cells; rule Jaccard ≥ 0.6):
+
+| Model | Jaccard | Passes? |
+|---|---|---|
+| C | 0.534 | **no** |
+| D | 0.611 | yes |
+| D + fd | 0.657 | yes |
+
+- C misses hotspot cells east and south of the central-Pune peak and adds cells to the west and in PCMC (48 vs 36 in C2). This is the peak-flattening of §4i.
+- **Trade-off:** C transfers best but places hotspots worst (D24).
+
+**4. Negative control** (traffic Nigdi and Dehu Road vs industrial Dapodi, Kasarwadi and Akurdi; distance-detrended 3 × 3-cell residuals; pairs ≥ 5 km apart):
+- **Result:** 4 of 6 pairs are resolvable. Traffic is lower in 1 of 4 for the label and 0 of 4 for C. **Verdict: fails.**
+- **Group means are reversed:** label traffic 1,548 vs industrial 1,348; C 1,877 vs 1,414.
+- **Not resolvable at ~5 km:** Nigdi–Akurdi (1.8 km) and Dehu Road–Akurdi (4.7 km).
+- **Post-hoc reasons:**
+  - L-fd measures NOx, which traffic co-emits; the proposal §4.1 already says NO₂ cannot separate the two.
+  - The residual mostly marks the north-west PCMC ridge, 15–25 km out.
+- **Descriptive only:** L-co ÷ L-fd is highest at Nigdi (0.96) and Shivajinagar (0.94). This fits a petrol-traffic CO excess, but L-co is too noisy for a claim.
+
+**5. Decisions (D24):**
+- map model C;
+- U-Net not pursued (5 seasons, ~5 km labels);
+- SAFAR/MPCB deferred (no station data).
 
 ---
 
@@ -1123,7 +1187,9 @@ Full reasoning for each is in [decisions.md](decisions.md).
 | CO, HCHO and weather barely vary between 1 km cells (spatial share ≤ 2%) | They can't help the model locate emissions, only time them | Documented before modelling (§4b); spatial CV in Phases 4–6 |
 | NDBI confused by dry bare soil | "Built-up" highest in rural C3; negative correlation with NO₂/VIIRS | Caveat for Experiment D; roads/industry/VIIRS are the reliable activity layers; confirmed in Phase 5 ablation (land cover slightly hurts L-co) |
 | Activity layers redundant at ~5 km label resolution | H1 null (*p* = 0.63); D degrades spatial transfer on corridor and PCMC vs C | Documented in Phase 5. ~5 km TROPOMI labels cannot resolve 1 km road/industrial variations. Phase 6 (§4h) traced most of the transfer loss to the road layers (+0.19 PCMC spatial R² when removed). |
-| Tree models flatten the central-Pune peak in held-out blocks | C's 1 km map under-predicts the peak by up to ~0.8 kt/km²/yr and over-predicts to the west; totals still within 1% | Flagged before the run (plan §4.2, fold 3); stated on the map |
+| All models flatten the central-Pune peak in held-out blocks | C's 1 km map under-predicts the peak by up to ~0.8 kt/km²/yr and over-predicts to the west; totals still within 1% | Flagged before the run (plan §4.2, fold 3); stated on the map. Not a tree-only limit: Ridge predicts 0.81 of the label on the 139 above-maximum rows (RF 0.79, XGBoost 0.82; `ml_closeout.json`) |
+| Map cannot separate traffic from industrial sources | Negative control fails (traffic not lower than industrial after removing distance); L-fd is NOx-based | Stated in Phase 7 (§4j); only a descriptive CO:NOx hint (L-co ÷ L-fd) |
+| Map model C places hotspots worse than D + fd | Jaccard 0.53 vs 0.66 (rule 0.6) | Trade-off stated (D24); both maps shown |
 | Pre-registered "best" (D) is not best on any split by spatial R² | Tuning was done on D; C transfers better, D + `co_fd_multi` fits blocks better | Frozen rule kept (§9.1 item 2); all variants reported side by side (§4h) |
 | Leave-one-season-out (LOSO) temporal anomalies negative | All sets score −0.55 to −2.76 on held-out-season anomalies | L-fd's time signal is 5 city-wide multipliers; extreme seasons (2019-20 COVID, 2021-22) need extrapolation that trees cannot do |
 | Block-CV temporal R² is season identification | C/D's +0.76/+0.84 match a bare season ID (0.915 vs C 0.920, with geography) | Not reported as forecasting skill; temporal claims rest on LOSO (corrected 2026-12-12) |
@@ -1150,7 +1216,8 @@ Full reasoning for each is in [decisions.md](decisions.md).
      - D's error tracks road length at PCMC (ρ = +0.90; pre-set check passed);
      - C's out-of-fold 1 km map gives 2.63 Mt/yr within 25 km (label 2.61) but flattens the central-Pune peak;
    - ~~Phase 6 report~~ **done:** [phase6_report.md](phase6_report.md), which adds the predicted-vs-observed scatter (`pred_vs_obs.png`) the proposal asks for. **Phase 6 complete.**
-8. **Phase 7 (next):** uncertainty for the 1 km map (label ceiling + seed spread + feature-set spread + Phase 1 Monte Carlo), sub-zone hotspot/residual maps, Nigdi/Dehu Road negative control; plus the viva guide chapter for Phases 5–6 and regenerated report PDFs.
+8. ~~Phase 7~~ **done (§4j, [phase7_report.md](phase7_report.md)):** validation across 3 models, zone uncertainty budget, hotspot overlap, negative control (fails), D24. The SAFAR/MPCB cross-check is still open and needs station data.
+   - **Next, Phase 8 (write-up):** freeze results; a viva guide chapter for Phases 5–7; regenerate the progress report PDF and the project report; get the guide's sign-off on D8/D11/D12/D16/D19/D21–D24.
 9. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
@@ -1206,6 +1273,10 @@ python -m ecotrack.tuning; python -m ecotrack.tuning --scaler-check
 $env:ECOTRACK_GRID="region"; python -m ecotrack.secondary
 # Phase 6 interpretation: importance, error maps, 1 km CO2 map (§4i; needs the secondary predictions)
 $env:ECOTRACK_GRID="region"; python -m ecotrack.interpret
+# Phase 7: validation across models, uncertainty budget, hotspots, negative control (§4j)
+$env:ECOTRACK_GRID="region"; python -m ecotrack.phase7
+# Plan items closed late: fold-3 per-model scores and block-bootstrap intervals (no new training)
+$env:ECOTRACK_GRID="region"; python -m ecotrack.ml_closeout
 # Method tests
 python -m pytest
 ```
@@ -1228,5 +1299,6 @@ python -m pytest
 | Exploratory features, screen, tests (§4f) | `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`, `tests.json`, `tests.log`, `construction_check.json`, `inventory_check.json` |
 | Phase 6 tuning (§4g) | `outputs/phase6/tuning.json`, `tuning.log`, `folds/`, `scaler_check.json` |
 | Phase 6 secondary comparisons (§4h) | `outputs/phase6/secondary/secondary.json`, `secondary/preds/`, `outputs/phase6/secondary.log` |
+| Phase 7 (§4j); plan [phase7_plan.md](phase7_plan.md), report [phase7_report.md](phase7_report.md) | `outputs/phase7/phase7.json`, `ml_closeout.json` (fold-3 Ridge/RF/XGBoost; block-bootstrap intervals), `figures/` (validation_models, uncertainty_budget, hotspots_uncertainty, waypoint_residuals), `preds/`, `outputs/phase7.log` |
 | Phase 6 interpretation (§4i); report [phase6_report.md](phase6_report.md) | `outputs/phase6/interpret/interpret.json`, `interpret/figures/` (importance, error maps, PCMC error vs roads, 1 km CO₂ map, predicted vs observed), `outputs/phase6/interpret.log` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |

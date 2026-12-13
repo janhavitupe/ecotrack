@@ -44,7 +44,7 @@ All scores below are out-of-fold. Models are compared on **spatial R²**: R² of
    - Wind-aware CO, when added, becomes the second-largest input (0.085).
 5. **The final 1 km map holds its totals but flattens the peak.**
    - C's out-of-fold map gives **2.63 Mt CO₂/yr** within 25 km of the source, against 2.61 in the label (+0.8%), and 0.560 against 0.543 Mt/yr for the corridor.
-   - It under-predicts the central-Pune peak by up to ~0.8 kt/km²/yr. That is the tree-extrapolation limit the plan flagged in advance (§4.2).
+   - It under-predicts the central-Pune peak by up to ~0.8 kt/km²/yr, in the block the plan flagged in advance (§4.2). *(corrected 2026-12-13, `ml_closeout.json`)* Ridge under-predicts those rows just as much (0.81 of the label vs RF 0.79), so this is a feature limit, not only a tree limit.
 
 ---
 
@@ -182,7 +182,7 @@ Figures: `error_maps_C_vs_D.png`, `pcmc_error_vs_roads.png`. Errors are cell mea
 Figure: `pred_vs_obs.png` shows C, D and D + fd on 15 km blocks, corridor transfer and PCMC, as cell means against the 1:1 line.
 - **C** sits close to the line on corridor transfer (0.970).
 - **D** at PCMC sits mostly above it (over-prediction).
-- **All three, on 15 km blocks:** predictions level off at about 3,500–3,800 t/km²/yr for labels between 3,500 and 4,700. These are the central-Pune cells of block fold 3, which hold values above every training label in that fold (plan §4.2). A tree cannot predict above what it was trained on.
+- **All three, on 15 km blocks:** predictions level off at about 3,500–3,800 t/km²/yr for labels between 3,500 and 4,700. These are the central-Pune cells of block fold 3, which hold values above every training label in that fold (plan §4.2). *(corrected 2026-12-13, `ml_closeout.json`)* Ridge, which can extrapolate, also predicts only 0.81 of the label on those 139 rows (RF 0.79, XGBoost 0.82). The features rise less steeply than the label at the peak, so a different model type would not fix it.
 
 ### 4.4 Final 1 km CO₂ map
 

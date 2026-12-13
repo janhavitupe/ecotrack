@@ -196,3 +196,15 @@ Models train on the region; the corridor remains the evaluation focus. Switch: e
 **Result:** 14.7 km → **15 km blocks, 23 blocks, ~13 independent areas** (corridor alone: 9.5 km, 9 blocks, ~3 areas). Fixing each draw's 25 km denominator gives the same 14.5 km (not a common-scale artefact).
 **Folds:** blocks assigned largest first to the emptiest fold (seed 42): 577–582 cells per fold (random assignment gave 207–1,057).
 **Timing:** decided before any model was trained; recorded in the analysis plan's history table (§10). Robustness at 10/20 km blocks is pre-registered.
+
+## D24 — Map model C; U-Net stretch model not pursued; SAFAR/MPCB deferred (2026-12-13, PROPOSED)
+**Map model C.**
+- **Problem:** the frozen rule names D as "best" (pooled ΔR² over N0), but on spatial R² D is not best on any split (Phase 6 §2).
+- **Decision:** the 1 km map uses C, with D and D + `co_fd_multi` shown beside it.
+- **Reason:** transfer. C is best on corridor (0.970) and PCMC (0.821), and in Phase 7 it keeps that advantage with Ridge and XGBoost too.
+- **Recorded:** plan §9.1 item 5, before mapping. The frozen rule stays as it was for tuning.
+- **Trade-off found in Phase 7:** C's top-290 hotspots overlap the label's less (Jaccard 0.53) than D's (0.61) or D + fd's (0.66). C flattens the central-Pune peak and moves hotspot cells west.
+
+**U-Net not pursued.** This is the proposal's Phase 7 decision point. L-fd has 5 seasons and ~5 km effective resolution: too little temporal depth and too little fine detail for a convolutional temporal model. Recorded in the Phase 7 plan before any Phase 7 computation.
+
+**SAFAR/MPCB cross-check deferred** until station data are provided. It will be added as a dated amendment to the Phase 7 plan.

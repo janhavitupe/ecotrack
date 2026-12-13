@@ -1,0 +1,447 @@
+{
+  "input_sha256": "347dbb72cf94c73e19c57554533f291ce595fd0c677bd39ba3903f4f94d0aff0",
+  "plan": "docs/phase7_plan.md",
+  "validation": {
+    "C|blocks15|ridge": 0.9088182076427411,
+    "C|blocks15|rf": 0.8954145458421822,
+    "C|blocks15|xgb": 0.9087621475076132,
+    "C|corridor|ridge": 0.9586751606482155,
+    "C|corridor|rf": 0.9700124296039955,
+    "C|corridor|xgb": 0.9718821041115517,
+    "C|pcmc|ridge": 0.7776524015107918,
+    "C|pcmc|rf": 0.8212106454673411,
+    "C|pcmc|xgb": 0.8401133485008931,
+    "D|blocks15|ridge": 0.9117900544555531,
+    "D|blocks15|rf": 0.9082064480076522,
+    "D|blocks15|xgb": 0.912872128971517,
+    "D|corridor|ridge": 0.9365816172538208,
+    "D|corridor|rf": 0.9405223695880812,
+    "D|corridor|xgb": 0.9434027532510477,
+    "D|pcmc|ridge": 0.3954064523287195,
+    "D|pcmc|rf": 0.4430061605891492,
+    "D|pcmc|xgb": 0.28202655853118097,
+    "C_ge_D_transfer_all_models": true
+  },
+  "budget": {
+    "U1_common_scale": 0.2299113999038601,
+    "annual_factor_F": 1.2144249166418857,
+    "zones": {
+      "C1 Shivajinagar-Kasarwadi": {
+        "n_cells": 91,
+        "label_annual_mt": 0.25679503465302017,
+        "C_annual_mt": 0.2383669738212642,
+        "U2_label_sampling_upper": 0.07106574843843956,
+        "U2_label_sampling_lower": 0.0075142854594308205,
+        "U3_ml_reconstruction": 0.07176174904104297,
+        "U4_model_choice": 0.012613316214570828,
+        "U5_seed": 0.0006172368144060572,
+        "rss_rel_1sigma": 0.25143352552814374,
+        "C_annual_mt_95": [
+          0.1535772276553691,
+          0.3699690056667126
+        ],
+        "dominant_term": "U1"
+      },
+      "C2 PCMC": {
+        "n_cells": 63,
+        "label_annual_mt": 0.15910575794915283,
+        "C_annual_mt": 0.17181844656011108,
+        "U2_label_sampling_upper": 0.07230610521335254,
+        "U2_label_sampling_lower": 0.009171835485617928,
+        "U3_ml_reconstruction": 0.07990087080959692,
+        "U4_model_choice": 0.023465470191000665,
+        "U5_seed": 0.0002725832832586149,
+        "rss_rel_1sigma": 0.2549946595635682,
+        "C_annual_mt_95": [
+          0.110085902657899,
+          0.2681685653254848
+        ],
+        "dominant_term": "U1"
+      },
+      "C3 Dehu Road-Talegaon": {
+        "n_cells": 114,
+        "label_annual_mt": 0.1274993821425567,
+        "C_annual_mt": 0.15022955582891323,
+        "U2_label_sampling_upper": 0.085612329299361,
+        "U2_label_sampling_lower": 0.008167227953679008,
+        "U3_ml_reconstruction": 0.1782767359683514,
+        "U4_model_choice": 0.019834332753491606,
+        "U5_seed": 0.0010906097326635136,
+        "rss_rel_1sigma": 0.3039175998633665,
+        "C_annual_mt_95": [
+          0.08930280379531794,
+          0.252723525862419
+        ],
+        "dominant_term": "U1"
+      },
+      "corridor": {
+        "n_cells": 268,
+        "label_annual_mt": 0.5434001747447297,
+        "C_annual_mt": 0.5604149762102885,
+        "U2_label_sampling_upper": 0.07484202248512732,
+        "U2_label_sampling_lower": 0.004848185752115352,
+        "U3_ml_reconstruction": 0.031311733518583865,
+        "U4_model_choice": 0.017576499592755056,
+        "U5_seed": 0.00029464185831754177,
+        "rss_rel_1sigma": 0.24443818225292582,
+        "C_annual_mt_95": [
+          0.36505811764615964,
+          0.8603149207743199
+        ],
+        "dominant_term": "U1"
+      },
+      "within 25 km": {
+        "n_cells": 1965,
+        "label_annual_mt": 2.6100458462153684,
+        "C_annual_mt": 2.6321250144982016,
+        "U2_label_sampling_upper": 0.08712663778102644,
+        "U2_label_sampling_lower": 0.002176940027320147,
+        "U3_ml_reconstruction": 0.008459302856633214,
+        "U4_model_choice": 0.006697612262056097,
+        "U5_seed": 0.00047916410390476464,
+        "rss_rel_1sigma": 0.24610353558990253,
+        "C_annual_mt_95": [
+          1.7100957243881432,
+          4.051283207801694
+        ],
+        "dominant_term": "U1"
+      },
+      "whole 30 km grid": {
+        "n_cells": 2894,
+        "label_annual_mt": 3.062798191932189,
+        "C_annual_mt": 3.149530264445262,
+        "U2_label_sampling_upper": 0.0950713177647572,
+        "U2_label_sampling_lower": 0.0019880395219356033,
+        "U3_ml_reconstruction": 0.02831791945729124,
+        "U4_model_choice": 0.009283672317908801,
+        "U5_seed": 0.0002972826602976273,
+        "rss_rel_1sigma": 0.250571320741932,
+        "C_annual_mt_95": [
+          2.0319508318118915,
+          4.881781946372878
+        ],
+        "dominant_term": "U1"
+      }
+    },
+    "expectation_U1_dominates_large_zones": true,
+    "largest_ml_term_by_zone": {
+      "C1 Shivajinagar-Kasarwadi": 0.07176174904104297,
+      "C2 PCMC": 0.07990087080959692,
+      "C3 Dehu Road-Talegaon": 0.1782767359683514,
+      "corridor": 0.031311733518583865,
+      "within 25 km": 0.008459302856633214,
+      "whole 30 km grid": 0.02831791945729124
+    }
+  },
+  "negative_control": {
+    "waypoints": [
+      {
+        "name": "Shivajinagar",
+        "category": "traffic_urban_core",
+        "osm_lat": 18.5325915,
+        "osm_lon": 73.8513115,
+        "nearest_cell_km": 0.2600091802658155,
+        "dist_to_source_km": 5.31,
+        "n_cells": 9,
+        "x_km": 378.5,
+        "y_km": 2049.5,
+        "label_density": 3939.4760736004932,
+        "C_density": 3527.2530591161794,
+        "label_resid": 164.4607265040368,
+        "C_resid": 303.2003658418866,
+        "co_over_fd": 0.9345002388877438
+      },
+      {
+        "name": "Khadki",
+        "category": "traffic_defense_industrial",
+        "osm_lat": 18.5681753,
+        "osm_lon": 73.8507787,
+        "nearest_cell_km": 0.23791587418523463,
+        "dist_to_source_km": 9.29,
+        "n_cells": 9,
+        "x_km": 378.5,
+        "y_km": 2053.5,
+        "label_density": 3124.3385940345106,
+        "C_density": 3042.7847487242716,
+        "label_resid": 409.0963924989708,
+        "C_resid": 571.751302290122,
+        "co_over_fd": 0.5690301130049638
+      },
+      {
+        "name": "Dapodi",
+        "category": "industrial",
+        "osm_lat": 18.5816816,
+        "osm_lon": 73.8326689,
+        "nearest_cell_km": 0.5506332832165891,
+        "dist_to_source_km": 10.6,
+        "n_cells": 9,
+        "x_km": 376.5,
+        "y_km": 2054.5,
+        "label_density": 3053.5857100682324,
+        "C_density": 3012.7257794127568,
+        "label_resid": 690.4952077027878,
+        "C_resid": 777.8012760990526,
+        "co_over_fd": 0.766235252335268
+      },
+      {
+        "name": "Kasarwadi",
+        "category": "industrial",
+        "osm_lat": 18.6080927,
+        "osm_lon": 73.8208678,
+        "nearest_cell_km": 0.3882248656894755,
+        "dist_to_source_km": 13.76,
+        "n_cells": 9,
+        "x_km": 375.5,
+        "y_km": 2057.5,
+        "label_density": 3238.5733029711337,
+        "C_density": 3144.154653501306,
+        "label_resid": 1482.7797522570065,
+        "C_resid": 1307.7077128530082,
+        "co_over_fd": 0.8287260594385241
+      },
+      {
+        "name": "Pimpri",
+        "category": "industrial_traffic",
+        "osm_lat": 18.6231854,
+        "osm_lon": 73.8019932,
+        "nearest_cell_km": 0.1331808159736152,
+        "dist_to_source_km": 16.27,
+        "n_cells": 9,
+        "x_km": 373.5,
+        "y_km": 2059.5,
+        "label_density": 3495.81697318511,
+        "C_density": 3608.0436001330327,
+        "label_resid": 2025.468456031185,
+        "C_resid": 2023.0127012579478,
+        "co_over_fd": 0.8402968827089968
+      },
+      {
+        "name": "Chinchwad",
+        "category": "industrial_traffic",
+        "osm_lat": 18.6403548,
+        "osm_lon": 73.7917128,
+        "nearest_cell_km": 0.061457628249532645,
+        "dist_to_source_km": 18.5,
+        "n_cells": 9,
+        "x_km": 372.5,
+        "y_km": 2061.5,
+        "label_density": 3415.3178178652515,
+        "C_density": 3562.062026086299,
+        "label_resid": 2151.1796854215245,
+        "C_resid": 2190.7663094918007,
+        "co_over_fd": 0.8604460824829562
+      },
+      {
+        "name": "Akurdi",
+        "category": "industrial",
+        "osm_lat": 18.6486418,
+        "osm_lon": 73.7647081,
+        "nearest_cell_km": 0.22932327469949731,
+        "dist_to_source_km": 20.65,
+        "n_cells": 9,
+        "x_km": 369.5,
+        "y_km": 2062.5,
+        "label_density": 2928.207998198361,
+        "C_density": 3327.807119468011,
+        "label_resid": 1871.0655980396014,
+        "C_resid": 2156.2101084129426,
+        "co_over_fd": 0.8593049143049843
+      },
+      {
+        "name": "Nigdi",
+        "category": "traffic",
+        "osm_lat": 18.6598134,
+        "osm_lon": 73.7772821,
+        "nearest_cell_km": 0.4741017637385886,
+        "dist_to_source_km": 20.72,
+        "n_cells": 9,
+        "x_km": 371.5,
+        "y_km": 2063.5,
+        "label_density": 2999.867598124098,
+        "C_density": 3305.3107715478877,
+        "label_resid": 1942.7251979653386,
+        "C_resid": 2133.7137604928193,
+        "co_over_fd": 0.958860178631764
+      },
+      {
+        "name": "Dehu Road",
+        "category": "traffic_cantonment",
+        "osm_lat": 18.680047,
+        "osm_lon": 73.7343306,
+        "nearest_cell_km": 0.40000333480226324,
+        "dist_to_source_km": 24.73,
+        "n_cells": 9,
+        "x_km": 366.5,
+        "y_km": 2065.5,
+        "label_density": 1867.2713558592377,
+        "C_density": 2468.4484830590163,
+        "label_resid": 1153.890437487602,
+        "C_resid": 1621.0236882371873,
+        "co_over_fd": 0.83061527571767
+      },
+      {
+        "name": "Talegaon Dabhade",
+        "category": "industrial_traffic",
+        "osm_lat": 18.7337107,
+        "osm_lon": 73.6728593,
+        "nearest_cell_km": 0.5629021297632264,
+        "dist_to_source_km": 33.02,
+        "n_cells": 9,
+        "x_km": 360.5,
+        "y_km": 2071.5,
+        "label_density": 1264.9901747418162,
+        "C_density": 1282.3960784578758,
+        "label_resid": 706.568078327367,
+        "C_resid": 650.9153601752341,
+        "co_over_fd": 0.11673933489332293
+      }
+    ],
+    "pairs": [
+      {
+        "traffic": "Nigdi",
+        "industrial": "Dapodi",
+        "separation_km": 10.448268765718225,
+        "resolvable": true,
+        "label_traffic_lower": false,
+        "C_traffic_lower": false
+      },
+      {
+        "traffic": "Nigdi",
+        "industrial": "Kasarwadi",
+        "separation_km": 7.347392311719537,
+        "resolvable": true,
+        "label_traffic_lower": false,
+        "C_traffic_lower": false
+      },
+      {
+        "traffic": "Nigdi",
+        "industrial": "Akurdi",
+        "separation_km": 1.8131613201129815,
+        "resolvable": false,
+        "label_traffic_lower": false,
+        "C_traffic_lower": true
+      },
+      {
+        "traffic": "Dehu Road",
+        "industrial": "Dapodi",
+        "separation_km": 15.041361131422136,
+        "resolvable": true,
+        "label_traffic_lower": false,
+        "C_traffic_lower": false
+      },
+      {
+        "traffic": "Dehu Road",
+        "industrial": "Kasarwadi",
+        "separation_km": 12.110830683062602,
+        "resolvable": true,
+        "label_traffic_lower": true,
+        "C_traffic_lower": false
+      },
+      {
+        "traffic": "Dehu Road",
+        "industrial": "Akurdi",
+        "separation_km": 4.729171589191794,
+        "resolvable": false,
+        "label_traffic_lower": true,
+        "C_traffic_lower": true
+      }
+    ],
+    "n_resolvable": 4,
+    "verdict": "fails",
+    "group_means": {
+      "label_resid": {
+        "traffic": 1548.3078177264701,
+        "industrial": 1348.1135193331318
+      },
+      "C_resid": {
+        "traffic": 1877.3687243650033,
+        "industrial": 1413.9063657883344
+      },
+      "co_over_fd": {
+        "traffic": 0.894737727174717,
+        "industrial": 0.8180887420262589
+      }
+    }
+  },
+  "hotspots": {
+    "n_hot": 290,
+    "rule_jaccard": 0.6,
+    "C": {
+      "jaccard": 0.5343915343915344,
+      "reproduces_label_hotspots": false,
+      "shared": 202,
+      "by_zone": {
+        "C1 Shivajinagar-Kasarwadi": {
+          "label": 66,
+          "model": 55
+        },
+        "C2 PCMC": {
+          "label": 36,
+          "model": 48
+        },
+        "C3 Dehu Road-Talegaon": {
+          "label": 0,
+          "model": 0
+        },
+        "corridor": {
+          "label": 102,
+          "model": 103
+        }
+      }
+    },
+    "D": {
+      "jaccard": 0.6111111111111112,
+      "reproduces_label_hotspots": true,
+      "shared": 220,
+      "by_zone": {
+        "C1 Shivajinagar-Kasarwadi": {
+          "label": 66,
+          "model": 64
+        },
+        "C2 PCMC": {
+          "label": 36,
+          "model": 46
+        },
+        "C3 Dehu Road-Talegaon": {
+          "label": 0,
+          "model": 0
+        },
+        "corridor": {
+          "label": 102,
+          "model": 110
+        }
+      }
+    },
+    "D + fd": {
+      "jaccard": 0.6571428571428571,
+      "reproduces_label_hotspots": true,
+      "shared": 230,
+      "by_zone": {
+        "C1 Shivajinagar-Kasarwadi": {
+          "label": 66,
+          "model": 56
+        },
+        "C2 PCMC": {
+          "label": 36,
+          "model": 42
+        },
+        "C3 Dehu Road-Talegaon": {
+          "label": 0,
+          "model": 0
+        },
+        "corridor": {
+          "label": 102,
+          "model": 98
+        }
+      }
+    },
+    "cell_uncertainty_rel_1sigma": {
+      "median": 0.3380881039665493,
+      "median_hotspots": 0.27451426652065536,
+      "median_corridor": 0.2577875159767081,
+      "n_cells_above_100pct": 364,
+      "label_max_of_cells_above_100pct": 593.4614068293947
+    }
+  },
+  "runtime_min": 0.04728897015253703
+}

@@ -28,6 +28,7 @@ By the end you should be able to:
 | 12 | [12_phase2_feature_table.md](12_phase2_feature_table.md) | **Phase 2**: the 1 km grid, every layer, the roads saga, the feature table and its QA | 1 h |
 | 13 | [13_phase3_labels.md](13_phase3_labels.md) | **Phase 3**: building the CO₂ labels, circularity, uncertainty, the noise ceiling, D21 | 1 h |
 | 14 | [14_phase4_model_table.md](14_phase4_model_table.md) | **Phase 4**: the bigger training area, variograms, fair cross-validation, pre-registration | 1 h |
+| 15 | [15_machine_learning.md](15_machine_learning.md) | **Phases 5–7**: the machine learning end to end (training, splits, scoring, tests, tuning, validation, uncertainty, what is finished) and likely viva questions | 1.5 h |
 
 **How to study it:** read chapters 1–3 carefully (the foundation), skim 4, then read 5–7 with
 the code open beside you, following the reading order in chapter 11. Do chapter 8 on your own machine. Keep chapter 9 open in another tab

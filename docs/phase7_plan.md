@@ -89,4 +89,12 @@
 
 ## 7. Amendments
 
-*(none yet)*
+**2026-12-13: written after the plan was committed (`aa0878f`), before any computation.** It makes §4 precise; no results had been seen.
+- **Separation of a pair:** great-circle-equivalent distance between the two OpenStreetMap positions, not between grid cells. Nearest-cell rounding (≤ 0.56 km) could move a pair across the 5 km line.
+- **How the prediction is judged:** for every resolvable traffic–industrial pair, it holds if the traffic residual is below the industrial residual.
+  - **Holds:** in every resolvable pair, for both the label and C.
+  - **Fails:** in any resolvable pair for either one.
+  - **Not testable:** no resolvable pair exists.
+  - The group means of §4 are reported alongside.
+- **Hotspot count:** "290" in §3 is 10% of 2,894 rounded up, i.e. the 290 highest cells.
+- **SD across models (U4) and seeds (U5):** sample SD (ddof = 1).
