@@ -49,6 +49,14 @@ regenerated with the commands in §9.
         - L-fd's time signal is just 5 city-wide multipliers, and CO's season means run against them (r = −0.29).
     - **Temporal skill (corrected 2026-12-12):** in 15 km block CV, C's temporal R² of +0.762 (D +0.844) comes from recognising the season; a one-hot season ID scores the same (0.915 vs 0.920 with geography). On an unseen season (LOSO) every set is negative (C −0.991).
     - **Out-of-area transfer:** `C` places the PCMC hotspot (spatial R² = 0.821 vs `N0` −6.730); adding activity layers (`D`) drops PCMC spatial R² to 0.443.
+20. **Phase 6 (2026-12-13): tuning and secondary comparisons. No single model is best everywhere.**
+    - **Nested-CV tuning of D (§4g)** always picks the most flexible Random Forest. It gains +0.005 to +0.014 spatial R² nearby, loses 0.128 at PCMC and worsens unseen seasons, so the frozen setting stays.
+    - **Why D transfers worse than C (§4h):** mostly the road layers. Removing them recovers +0.19 of the 0.38 PCMC gap; night lights account for +0.05. The season-constant weather columns are not the cause (≤ 0.002).
+    - **Post-hoc wind-aware CO** (`co_fd_multi`) improves D on every split (blocks +0.036, corridor +0.011, PCMC +0.30, unseen-season temporal −0.69 → −0.41).
+    - **Best model per split:**
+      - 15 km blocks: D + fd (0.944);
+      - corridor transfer and PCMC: plain C (0.970, 0.821);
+      - unseen seasons: still negative everywhere.
 
 ---
 
@@ -910,6 +918,77 @@ Settings fixed in plan amendment §9.1 before running. Code: `python -m ecotrack
   - **Consequence:** **D's LOSO temporal R² carries about ±0.2 of arbitrary noise.** Spatial scores move by ≤ 0.008.
   - Tuned vs frozen above are like for like (both without the scaler).
 
+## 4h. Phase 6 — secondary comparisons on spatial R² (2026-12-13)
+
+**Setup:**
+- Fixed in plan §9.1 item 4 before running. Code: `python -m ecotrack.secondary` → `outputs/phase6/secondary/secondary.json` (6 min).
+- Frame: Phase 5's descriptive runs (L-fd, frozen RF + scaler, no geography columns).
+- **Reproduction:** C and D equal Phase 5's results.json to 3 × 10⁻¹⁶.
+- **Seed noise** (C and D refitted with seeds 1–3), largest change in spatial R²:
+
+  | Split | C | D |
+  |---|---|---|
+  | blocks15 | 0.0005 | 0.0005 |
+  | corridor | 0.0003 | 0.0001 |
+  | PCMC | 0.006 | 0.015 |
+
+  So, apart from PCMC, differences above ~0.001 are not seed noise.
+
+**Spatial R² (cell means) by variant.** LOSO is read on temporal R² only; the best value in each column is in bold.
+
+| Variant | 15 km blocks | Corridor transfer | PCMC hold-out | LOSO temporal R² |
+|---|---|---|---|---|
+| C | 0.8954 | **0.9700** | **0.8212** | −0.991 |
+| D (pre-registered "best") | 0.9082 | 0.9405 | 0.4430 | −0.686 |
+| C + fd *(post-hoc)* | 0.9306 | 0.9535 | 0.6402 | −0.728 |
+| D + fd *(post-hoc)* | **0.9437** | 0.9510 | 0.7416 | **−0.412** |
+| D + fd + roads5 *(post-hoc)* | 0.9433 | 0.9355 | 0.6835 | −0.415 |
+| C-slim | 0.8946 | 0.9708 | 0.8175 | −1.424 |
+| D-slim | 0.9071 | 0.9388 | 0.4152 | −1.022 |
+| D-slim + fd | 0.9409 | 0.9449 | 0.7180 | −0.667 |
+
+**Verdicts by the pre-set rule.** "Differs" requires that the change is larger than the seed noise and has the same sign on blocks15 and corridor transfer.
+
+| Comparison | Δ blocks15 [block bootstrap 95%] | Δ corridor | Δ PCMC (descriptive) | Differs? |
+|---|---|---|---|---|
+| D + fd vs D | +0.0355 [+0.015, +0.072] | +0.0105 | +0.299 | **yes (gain)** |
+| C + fd vs C | +0.0352 [+0.014, +0.065] | −0.0165 | −0.181 | no (sign flips) |
+| D + fd + roads5 vs D | +0.0351 | −0.0051 | +0.241 | no (sign flips) |
+| D-slim + fd vs D-slim | +0.0338 | +0.0061 | +0.303 | yes (gain) |
+| C-slim vs C | −0.0008 | +0.0008 | −0.004 | no |
+| D-slim vs D | −0.0011 | −0.0017 | −0.028 | yes, but a negligible *loss* |
+
+**What D loses at PCMC and on corridor transfer** (D minus one activity group; change in spatial R² vs D):
+
+| Group removed | Corridor transfer | PCMC |
+|---|---|---|
+| roads | +0.0074 | **+0.188** |
+| night lights | +0.0074 | +0.053 |
+| industrial land | +0.0001 | +0.009 |
+| land cover (NDVI, NDBI) | +0.0002 | −0.037 |
+
+**What this shows:**
+1. **Why D transfers worse than C: mainly the four road-length layers, then night lights.**
+   - C − D gap at PCMC is 0.378. Removing roads closes half of it (+0.188) and night lights another 0.053.
+   - Corridor gap is 0.0295. Roads and night lights each close a quarter.
+   - Likely reason: road density in the training cells is tied to central Pune's emission level. PCMC has dense roads but a different emission level, so the model carries over the wrong relationship. This fits H1's null: at ~5 km label resolution the 1 km activity layers add confusion, not information.
+2. **The season-constant weather columns are *not* the cause.**
+   - Dropping 4 of the 5 changes spatial R² by ≤ 0.002 on blocks/corridor. The "they take splits away" idea is rejected.
+   - It does make the unseen-season score worse (LOSO temporal −0.34 to −0.43). That is beyond the ±0.2 tie-break noise of §4g, so those columns do carry a little of the season-to-season pattern.
+3. **Wind-aware CO (`co_fd_multi`, post-hoc) helps D everywhere.**
+   - Gains: +0.036 blocks, +0.011 corridor, +0.30 PCMC, +0.27 LOSO temporal (−0.686 → −0.412).
+   - D + fd passes the pre-set rule.
+   - For C it is mixed: it helps blocks and hurts transfer (corridor −0.017, PCMC −0.18).
+   - Two caveats keep it post-hoc:
+     - its gain without geography columns (+0.035) is three times its gain with them (X1: +0.011), so part of it stands in for location;
+     - it shares the flux-divergence method with the label (§4f).
+4. **Adding 5 km major roads on top makes D worse in transfer** (corridor −0.015, PCMC −0.06 vs D + fd). This is consistent with point 1.
+5. **No single model is best everywhere:**
+   - 15 km blocks: D + fd 0.944;
+   - corridor transfer and PCMC: plain C, 0.970 and 0.821;
+   - unseen seasons: every variant is still negative (best D + fd, −0.41).
+   - The pre-registered "best" D is not best on any split by spatial R². This is reported as is; the frozen rule (§9.1 item 2) is not changed after seeing it.
+
 ---
 
 ## 5. Design decisions so far
@@ -985,7 +1064,8 @@ Full reasoning for each is in [decisions.md](decisions.md).
 | OSM is a 2026 snapshot used for 2019–2024 | Roads/industry built after 2019 counted for all years | Stated assumption; static layers vary little at 1 km over 5 years |
 | CO, HCHO and weather barely vary between 1 km cells (spatial share ≤ 2%) | They can't help the model locate emissions, only time them | Documented before modelling (§4b); spatial CV in Phases 4–6 |
 | NDBI confused by dry bare soil | "Built-up" highest in rural C3; negative correlation with NO₂/VIIRS | Caveat for Experiment D; roads/industry/VIIRS are the reliable activity layers; confirmed in Phase 5 ablation (land cover slightly hurts L-co) |
-| Activity layers redundant at ~5 km label resolution | H1 null (*p* = 0.63); D degrades spatial transfer on corridor and PCMC vs C | Documented honestly in Phase 5; ~5 km TROPOMI labels cannot resolve 1 km road/industrial variations |
+| Activity layers redundant at ~5 km label resolution | H1 null (*p* = 0.63); D degrades spatial transfer on corridor and PCMC vs C | Documented in Phase 5. ~5 km TROPOMI labels cannot resolve 1 km road/industrial variations. Phase 6 (§4h) traced most of the transfer loss to the road layers (+0.19 PCMC spatial R² when removed). |
+| Pre-registered "best" (D) is not best on any split by spatial R² | Tuning was done on D; C transfers better, D + `co_fd_multi` fits blocks better | Frozen rule kept (§9.1 item 2); all variants reported side by side (§4h) |
 | Leave-one-season-out (LOSO) temporal anomalies negative | All sets score −0.55 to −2.76 on held-out-season anomalies | L-fd's time signal is 5 city-wide multipliers; extreme seasons (2019-20 COVID, 2021-22) need extrapolation that trees cannot do |
 | Block-CV temporal R² is season identification | C/D's +0.76/+0.84 match a bare season ID (0.915 vs C 0.920, with geography) | Not reported as forecasting skill; temporal claims rest on LOSO (corrected 2026-12-12) |
 
@@ -1002,7 +1082,11 @@ Full reasoning for each is in [decisions.md](decisions.md).
 7. **Phase 6 (started 2026-12-13):**
    - plan amendment §9.1 written first (post-hoc features labelled; comparisons on spatial R²; tuning settings fixed);
    - ~~nested-CV tuning of RF on `D`~~ **done (§4g):** tuning picks the most flexible setting in every fold. It gains +0.005 to +0.014 spatial R² nearby but loses 0.128 on PCMC and worsens unseen seasons, so the frozen setting stays the main model;
-   - then the secondary comparisons (C, D/C + `co_fd_multi`) and the interpretation package.
+   - ~~secondary comparisons~~ **done (§4h):**
+     - D's weaker transfer comes mainly from the road layers (removing them recovers +0.19 PCMC spatial R²);
+     - the season-constant weather columns are not the cause;
+     - post-hoc `co_fd_multi` improves D on every split, but no variant beats plain C on corridor or PCMC;
+   - next: the interpretation package (permutation importance, corridor error maps, final 1 km CO₂ maps), then the Phase 6 report.
 8. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
@@ -1054,6 +1138,8 @@ python -m ecotrack.phase5_diagnostics
 $env:ECOTRACK_GRID="region"; python -m ecotrack.explore_features; python -m ecotrack.explore_tests; python -m ecotrack.explore_construction; python -m ecotrack.explore_construction --inventory
 # Phase 6 nested-CV tuning of D; scaler tie-break check (§4g)
 python -m ecotrack.tuning; python -m ecotrack.tuning --scaler-check
+# Phase 6 secondary comparisons on spatial R² (§4h)
+$env:ECOTRACK_GRID="region"; python -m ecotrack.secondary
 # Method tests
 python -m pytest
 ```
@@ -1075,4 +1161,5 @@ python -m pytest
 | Phase 5 post-hoc null diagnostics | `outputs/phase5/null_diagnostics.json` |
 | Exploratory features, screen, tests (§4f) | `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`, `tests.json`, `tests.log`, `construction_check.json`, `inventory_check.json` |
 | Phase 6 tuning (§4g) | `outputs/phase6/tuning.json`, `tuning.log`, `folds/`, `scaler_check.json` |
+| Phase 6 secondary comparisons (§4h) | `outputs/phase6/secondary/secondary.json`, `secondary/preds/`, `outputs/phase6/secondary.log` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |

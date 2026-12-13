@@ -217,6 +217,30 @@ Each amendment is dated, gives its reason, and was written before the run it aff
    - **Inner objective:** spatial R² (cell means) on the inner held-out rows, per item 2.
    - **Reporting:** tuned vs frozen settings on all four splits (all cells and corridor), plus the setting chosen in each outer fold. Tuning does not decide between experiments.
 
+**2026-12-13 (later): Phase 6 secondary comparisons, written before they were run**
+
+4. **Secondary comparisons on spatial R² (all secondary, no significance claim; `src/ecotrack/secondary.py`).**
+   - **Frame:** the same as Phase 5's descriptive runs: label L-fd; frozen Random Forest behind the StandardScaler; no geography columns. All four splits are run; on leave-one-season-out only temporal R² is read (§4.2).
+   - **Reproduction check:** C and D are recomputed and must equal Phase 5's results.json exactly.
+   - **Why this is needed:** the Phase 5 table already showed that, on spatial R², C beats D on corridor transfer (0.970 vs 0.941) and PCMC (0.821 vs 0.443). D wins only on 15 km blocks (0.908 vs 0.895).
+   - **Variants:**
+
+     | Variant | Features |
+     |---|---|
+     | C + fd, D + fd | adds `co_fd_multi` (post-hoc, item 1) |
+     | D + fd + roads5 | also adds `road_major_km_5km` (post-hoc) |
+     | C-slim, D-slim, D-slim + fd | drop `ws850`, `wd850_sin`, `wd850_cos`, `frac_ese`; keep `blh_m` |
+     | D − {night lights}, D − {land cover}, D − {roads}, D − {industrial land} | descriptive: which activity group costs D its transfer skill |
+
+     - **Why the slim variants:** these five weather columns are constant within each season (findings §4g). Any one of them already identifies the season, so the other four add no new information. They can only take tree splits away from the spatial features.
+     - **Where the ablation runs:** corridor transfer and PCMC.
+   - **How each comparison is read** (the rule is fixed now):
+     - **Noise yardstick:** C and D are refitted with 3 more seeds (1, 2, 3) on blocks15, corridor and PCMC. The **seed spread** = the largest |change in spatial R²| between seed 42 and any other seed.
+     - **When a variant "differs" from its reference:** its spatial R² change exceeds the reference's seed spread on that split, **and** has the same sign on blocks15 and corridor transfer.
+     - **PCMC** is one area, so it is descriptive only (§4.2).
+     - **Intervals:** a paired 15 km-block bootstrap interval (1,000 resamples of test blocks) is shown for blocks15. §7 found this interval overconfident, so it is shown for completeness and never used to decide.
+   - **L-co is not used:** L-co is itself built from CO flux divergence, so `co_fd_multi` against L-co would be circular.
+
 ## 10. History of this plan (before freezing)
 
 | Date | Change | Reason |

@@ -580,3 +580,35 @@ This log is the raw material for the Methods chapter.
       - Tuned vs frozen are compared like for like (both without the scaler).
       - Frozen Phase 5 numbers are unchanged.
   - The scaler test is reproducible: `python -m ecotrack.tuning --scaler-check` → `outputs/phase6/scaler_check.json` (same numbers). Docs updated: `findings.md` §4g, next steps, commands, output index; `README.md`.
+
+### 2026-12-13: Phase 6 secondary comparisons (plan written before the run)
+- **Plan:** plan §9.1 item 4 was added before running. Script: `src/ecotrack/secondary.py`.
+- **Frame:** Phase 5's descriptive frame. L-fd; frozen Random Forest behind the scaler; no geography columns; all four splits.
+- **Variants:**
+  - C + fd and D + fd (`co_fd_multi`), and D + fd + roads5. These are post-hoc.
+  - C-slim and D-slim: drop 4 of the 5 season-constant weather columns and keep `blh_m`. Also D-slim + fd.
+  - D minus each activity group, on corridor transfer and PCMC.
+- **Why:** Phase 5 already showed that C beats D on spatial R² on corridor transfer (0.970 vs 0.941) and PCMC (0.821 vs 0.443). D wins only on 15 km blocks (0.908 vs 0.895).
+- **Rule fixed in advance:** a variant "differs" from its reference only if both hold:
+  - |Δ spatial R²| is larger than the seed spread (C and D refitted with seeds 1–3) on both blocks15 and corridor transfer;
+  - the change has the same sign on both.
+  - PCMC is descriptive only. The block-bootstrap interval is shown but not used to decide.
+- **Check:** C and D must reproduce Phase 5's results.json.
+- **Results (6 min, `outputs/phase6/secondary/secondary.json`):**
+  - C and D reproduce Phase 5 to 3e-16.
+  - Seed spread ≤ 0.0005 on blocks15/corridor; 0.006/0.015 on PCMC.
+- **D + fd vs D: differs (gain).** Blocks15 +0.0355 [bootstrap +0.015, +0.072]; corridor +0.0105; PCMC +0.299; LOSO temporal −0.686 → −0.412.
+- **C + fd vs C: no (sign flips).** Blocks15 +0.035; corridor −0.017; PCMC −0.18.
+- **D + fd + roads5 vs D: no.** Corridor −0.005.
+- **Slim variants: hypothesis rejected.** Spatial change ≤ 0.002 on blocks/corridor. D-slim technically "differs" (−0.0011/−0.0017), but the loss is negligible. LOSO temporal gets worse (C −0.43, D −0.34).
+- **Ablation (Δ vs D):**
+  - D − roads: PCMC +0.188, corridor +0.0074;
+  - D − night lights: +0.053 / +0.0074;
+  - industrial land ≈ 0; land cover: PCMC −0.037.
+  - So roads explain half of the 0.378 C − D gap at PCMC.
+- **Best per split:**
+  - blocks15: D + fd (0.944);
+  - corridor transfer and PCMC: C (0.970, 0.821);
+  - LOSO: still negative everywhere.
+  - The frozen rule (D = "best") is kept and stated as such.
+- **Docs:** findings §4h, item 20, limitations, next steps; README.
