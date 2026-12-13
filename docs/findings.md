@@ -57,6 +57,10 @@ regenerated with the commands in §9.
       - 15 km blocks: D + fd (0.944);
       - corridor transfer and PCMC: plain C (0.970, 0.821);
       - unseen seasons: still negative everywhere.
+    - **Interpretation (§4i):**
+      - NO₂ carries the model (permutation drop 0.75 in C);
+      - D's PCMC error rises with road length (ρ = +0.90), which confirms the road explanation;
+      - C's out-of-fold 1 km map totals 2.63 Mt CO₂/yr within 25 km (label 2.61), but it flattens the central-Pune peak.
 
 ---
 
@@ -989,6 +993,60 @@ Settings fixed in plan amendment §9.1 before running. Code: `python -m ecotrack
    - unseen seasons: every variant is still negative (best D + fd, −0.41).
    - The pre-registered "best" D is not best on any split by spatial R². This is reported as is; the frozen rule (§9.1 item 2) is not changed after seeing it.
 
+## 4i. Phase 6 — interpretation: importance, error maps, 1 km CO₂ map (2026-12-13)
+
+Fixed in plan §9.1 item 5 before running. Code: `python -m ecotrack.interpret` → `outputs/phase6/interpret/interpret.json`, `figures/` (11 min). This section is descriptive only.
+
+**(a) Permutation importance** (15 km blocks, test rows permuted, 5 repeats; drop in spatial R²; SD across repeats ≤ 0.01):
+
+| Group permuted | C (base 0.895) | D (base 0.908) | D + fd (base 0.944) |
+|---|---|---|---|
+| NO₂ | **0.749** | **0.543** | **0.365** |
+| weather + HCHO | 0.045 | 0.023 | 0.008 |
+| CO (`co_norm`) | 0.013 | 0.003 | 0.000 |
+| night lights | — | 0.051 | 0.042 |
+| roads (4 layers) | — | 0.006 | 0.003 |
+| land cover | — | 0.002 | 0.003 |
+| industrial land | — | 0.000 | 0.000 |
+| `co_fd_multi` *(post-hoc)* | — | — | 0.085 |
+
+- **NO₂ carries the model.** This is expected: L-fd is built from NO₂ (P1, the construction link). Its importance falls as other maps can stand in for it: night lights in D, then wind-aware CO in D + fd.
+- **Night lights are the one activity layer the model leans on** (0.051 in D). Roads matter little *inside* the training area (0.006), yet they are what breaks transfer (§4h). The model uses roads little where they agree with the label and is badly misled where they don't (next part).
+- **Within weather, HCHO counts most for C** (0.020 alone). The five season-constant columns are each ≤ 0.002 for spatial skill.
+- **Raw CO is nearly unused (0.013 → 0.000).** Wind-aware CO takes over in D + fd (0.085), the second-largest group.
+
+**(b) Error maps** (`figures/error_maps_C_vs_D.png`, `pcmc_error_vs_roads.png`), cell-mean out-of-fold error, t CO₂/km²/yr (midday):
+
+| Split | Mean error C / D | Mean |error| C / D | ρ(roads, C error) | ρ(roads, D error) | ρ(roads, D − C) |
+|---|---|---|---|---|---|
+| Corridor transfer (268 cells) | +28 / +123 | 143 / 207 | −0.19 | +0.14 | +0.46 |
+| PCMC hold-out (63 cells) | +67 / +211 | 147 / 268 | −0.12 | **+0.64** | **+0.90** |
+
+- **The pre-set road check passes:** ρ(roads, D − C) = +0.90 ≥ 0.3, and |ρ| for D's error (0.64) exceeds C's (0.12).
+- **What happens:** D over-predicts in proportion to road length. On PCMC cells with > 20 km of road, D is ~300–450 t/km²/yr higher than C. On cells with < 5 km of road, it is ~200–400 lower.
+- **Why:** in the training area, dense roads mean central Pune, the highest-emitting area. In PCMC, dense roads do not mean emissions that high in L-fd, so D carries the central-Pune relationship over and over-predicts.
+- **Same pattern on corridor transfer, weaker:** D over-predicts the PCMC/Nigdi end (northing 2062–2080), with ρ(roads, D − C) +0.46.
+- **Conclusion:** the road explanation of §4h is now shown cell by cell.
+
+**(c) 1 km CO₂ map from C** (out-of-fold 15 km-block predictions, `figures/co2_map_C.png`). Totals are sums of 1 km² cells, multi-season mean, annual = midday ÷ F (F = 1.214):
+
+| Area | Label L-fd | C | D | D + fd |
+|---|---|---|---|---|
+| ≤ 25 km of source (1,965 cells) | **2.61 Mt/yr** | 2.63 (+0.8%) | 2.61 | 2.60 |
+| Corridor (268 cells) | 0.543 | 0.560 (+3.1%) | 0.568 | 0.548 |
+| Whole 30 km grid (2,894 cells) | 3.06 | 3.15 | 3.13 | 3.09 |
+
+- **Totals hold up:** C, which never saw a cell's own block, gets the ≤ 25 km total within 0.8% of the label.
+  - Season by season, C's corridor totals are within −0.4% to +6.8% of the label (2019-20: 493 vs 462 kt midday; 2021-22: 778 vs 781).
+- **The map misplaces the peak:**
+  - C under-predicts the central-Pune peak by up to ~0.8 kt/km²/yr: label peak ~3.7, C ~3.0.
+  - It over-predicts to the west (easting 360–370 km); the errors cancel in the totals.
+  - The under-prediction is the extrapolation limit flagged before the run (plan §4.2: fold 3 holds the peak, and trees can't predict above their training maximum).
+  - The straight edges in the difference map are the 15 km block boundaries.
+- **Label vs Phase 1 headline:** the label totals 2.61 Mt/yr within 25 km, against the Phase 1 headline of 2.79 (−6.5%).
+  - The label is the same inversion spread over 1 km cells with ~5 km smoothing, which moves some mass across the 25 km edge (the 30 km grid holds 3.06).
+  - So this is a construction difference, not a model error, and not an independent check (plan §9.1 item 5).
+
 ---
 
 ## 5. Design decisions so far
@@ -1065,6 +1123,7 @@ Full reasoning for each is in [decisions.md](decisions.md).
 | CO, HCHO and weather barely vary between 1 km cells (spatial share ≤ 2%) | They can't help the model locate emissions, only time them | Documented before modelling (§4b); spatial CV in Phases 4–6 |
 | NDBI confused by dry bare soil | "Built-up" highest in rural C3; negative correlation with NO₂/VIIRS | Caveat for Experiment D; roads/industry/VIIRS are the reliable activity layers; confirmed in Phase 5 ablation (land cover slightly hurts L-co) |
 | Activity layers redundant at ~5 km label resolution | H1 null (*p* = 0.63); D degrades spatial transfer on corridor and PCMC vs C | Documented in Phase 5. ~5 km TROPOMI labels cannot resolve 1 km road/industrial variations. Phase 6 (§4h) traced most of the transfer loss to the road layers (+0.19 PCMC spatial R² when removed). |
+| Tree models flatten the central-Pune peak in held-out blocks | C's 1 km map under-predicts the peak by up to ~0.8 kt/km²/yr and over-predicts to the west; totals still within 1% | Flagged before the run (plan §4.2, fold 3); stated on the map |
 | Pre-registered "best" (D) is not best on any split by spatial R² | Tuning was done on D; C transfers better, D + `co_fd_multi` fits blocks better | Frozen rule kept (§9.1 item 2); all variants reported side by side (§4h) |
 | Leave-one-season-out (LOSO) temporal anomalies negative | All sets score −0.55 to −2.76 on held-out-season anomalies | L-fd's time signal is 5 city-wide multipliers; extreme seasons (2019-20 COVID, 2021-22) need extrapolation that trees cannot do |
 | Block-CV temporal R² is season identification | C/D's +0.76/+0.84 match a bare season ID (0.915 vs C 0.920, with geography) | Not reported as forecasting skill; temporal claims rest on LOSO (corrected 2026-12-12) |
@@ -1086,7 +1145,11 @@ Full reasoning for each is in [decisions.md](decisions.md).
      - D's weaker transfer comes mainly from the road layers (removing them recovers +0.19 PCMC spatial R²);
      - the season-constant weather columns are not the cause;
      - post-hoc `co_fd_multi` improves D on every split, but no variant beats plain C on corridor or PCMC;
-   - next: the interpretation package (permutation importance, corridor error maps, final 1 km CO₂ maps), then the Phase 6 report.
+   - ~~interpretation package~~ **done (§4i):**
+     - NO₂ dominates importance; night lights are the one activity layer used;
+     - D's error tracks road length at PCMC (ρ = +0.90; pre-set check passed);
+     - C's out-of-fold 1 km map gives 2.63 Mt/yr within 25 km (label 2.61) but flattens the central-Pune peak;
+   - next: the Phase 6 report, a viva guide chapter, and regenerated report PDFs.
 8. **Optional:** per-swath offsets in the OCO regression; a wider across-wind window for the CO step. (The sloped EMG background was done as D19.)
 
 ---
@@ -1140,6 +1203,8 @@ $env:ECOTRACK_GRID="region"; python -m ecotrack.explore_features; python -m ecot
 python -m ecotrack.tuning; python -m ecotrack.tuning --scaler-check
 # Phase 6 secondary comparisons on spatial R² (§4h)
 $env:ECOTRACK_GRID="region"; python -m ecotrack.secondary
+# Phase 6 interpretation: importance, error maps, 1 km CO2 map (§4i; needs the secondary predictions)
+$env:ECOTRACK_GRID="region"; python -m ecotrack.interpret
 # Method tests
 python -m pytest
 ```
@@ -1162,4 +1227,5 @@ python -m pytest
 | Exploratory features, screen, tests (§4f) | `data/processed/feature_extra_v3_region.csv`, `outputs/exploratory/feature_check.json`, `tests.json`, `tests.log`, `construction_check.json`, `inventory_check.json` |
 | Phase 6 tuning (§4g) | `outputs/phase6/tuning.json`, `tuning.log`, `folds/`, `scaler_check.json` |
 | Phase 6 secondary comparisons (§4h) | `outputs/phase6/secondary/secondary.json`, `secondary/preds/`, `outputs/phase6/secondary.log` |
+| Phase 6 interpretation (§4i) | `outputs/phase6/interpret/interpret.json`, `interpret/figures/` (importance, error maps, PCMC error vs roads, 1 km CO₂ map), `outputs/phase6/interpret.log` |
 | Feasibility memo for the guide | [feasibility_memo.md](feasibility_memo.md) |

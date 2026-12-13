@@ -241,6 +241,28 @@ Each amendment is dated, gives its reason, and was written before the run it aff
      - **Intervals:** a paired 15 km-block bootstrap interval (1,000 resamples of test blocks) is shown for blocks15. §7 found this interval overconfident, so it is shown for completeness and never used to decide.
    - **L-co is not used:** L-co is itself built from CO flux divergence, so `co_fd_multi` against L-co would be circular.
 
+**2026-12-13 (later): Phase 6 interpretation package, written before it was run**
+
+5. **Interpretation (descriptive only; `src/ecotrack/interpret.py`).**
+   - **Which model makes the map, and why.**
+     - Item 4 showed that the frozen "best" D is not best on any split by spatial R².
+     - C transfers best (corridor 0.970, PCMC 0.821). D + `co_fd_multi` fits the 15 km blocks best (0.944) but is post-hoc.
+     - So the **main 1 km CO₂ map uses C**. D and D + fd are shown beside it.
+     - The reason is transfer, not a higher score on the data used to choose. D stays the "best" under the frozen rule for tuning (item 2); this item does not change that.
+   - **(a) Permutation importance**, for C, D and D + fd:
+     - **How:** 15 km blocks, frozen RF + scaler, no geography columns (the same frame as item 4). Each fold's model is fitted once. Then one feature group at a time is permuted across the fold's **test rows** (5 repeats, seed 42), and the drop in pooled spatial R² (cell means) and pooled R² is recorded.
+     - **Groups:** the Phase 5 groups (NO₂, CO, weather + HCHO, night lights, land cover, roads, industrial land), plus `co_fd_multi` for D + fd.
+     - Single-feature importances are also reported. Correlated features share credit, so the group numbers are the ones to read (§9).
+   - **(b) Error maps:**
+     - **Maps:** cell-mean out-of-fold error (prediction − label) for C and D, from the saved predictions of item 4, on corridor transfer and PCMC.
+     - **Check written now, to test the road explanation from item 4:** on the 63 PCMC test cells, compute Spearman ρ between road_total_km and the cell-mean error of each model, and between road_total_km and the D − C error difference.
+     - **The road explanation is supported only if both hold:** |ρ| of the D − C error difference with roads is ≥ 0.3, **and** D's |ρ| with roads exceeds C's.
+   - **(c) 1 km CO₂ map:**
+     - **Source:** the out-of-fold 15 km-block predictions of C. Every cell is predicted by a model that never saw its block, so the map is not just fitted values.
+     - **Units and conversion:** t CO₂/km²/yr, midday rate. Annual = midday ÷ F (the label's annual factor).
+     - **Totals:** within 25 km of the source and in the corridor, multi-season mean, compared with the label's own totals and the Phase 1 headline (2.79 Mt/yr annual).
+     - **The comparison is a consistency check, not validation:** the label was built from the same Phase 1 inversion.
+
 ## 10. History of this plan (before freezing)
 
 | Date | Change | Reason |

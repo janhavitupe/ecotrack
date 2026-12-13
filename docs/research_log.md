@@ -612,3 +612,28 @@ This log is the raw material for the Methods chapter.
   - LOSO: still negative everywhere.
   - The frozen rule (D = "best") is kept and stated as such.
 - **Docs:** findings §4h, item 20, limitations, next steps; README.
+
+### 2026-12-13: Phase 6 interpretation package (plan written before the run)
+- **Plan:** plan §9.1 item 5 was added before running. Script: `src/ecotrack/interpret.py`.
+- **Main map model: C.** Reason: transfer (corridor 0.970, PCMC 0.821). D and D + fd are shown beside it. D stays the "best" under the frozen tuning rule.
+- **(a) Permutation importance:** groups and single features; C, D and D + fd; 15 km blocks; test rows permuted; 5 repeats.
+- **(b) Error maps** for C and D (corridor transfer, PCMC). Pre-set road check on the 63 PCMC test cells: the road explanation is supported only if |ρ(roads, D − C error)| ≥ 0.3 **and** |ρ(roads, D error)| > |ρ(roads, C error)|.
+- **(c) 1 km CO₂ map** from C's out-of-fold block predictions. Totals (≤ 25 km and corridor; annual = ÷ F) are compared with the label and the Phase 1 headline. This is a consistency check only: the label comes from the same inversion.
+- **Results (11 min, `outputs/phase6/interpret/interpret.json`):**
+- **Importance (drop in spatial R²):**
+  - NO₂: C 0.749, D 0.543, D + fd 0.365;
+  - night lights in D: 0.051;
+  - roads in D: 0.006;
+  - co_fd_multi in D + fd: 0.085;
+  - co_norm: ≤ 0.013;
+  - each season-constant weather column: ≤ 0.002.
+- **Road check passes (pre-set rule).** PCMC: ρ(roads, D − C error) = +0.90, and ρ(roads, D error) +0.64 vs C −0.12. Corridor: +0.46.
+  - Mean error at PCMC: C +67, D +211 t/km²/yr. D over-predicts dense-road cells.
+- **1 km map (C, out-of-fold), annual:**
+  - ≤ 25 km: 2.63 Mt (label 2.61, +0.8%);
+  - corridor: 0.560 (label 0.543, +3.1%);
+  - seasonal corridor totals within −0.4% to +6.8%.
+  - Central-Pune peak under-predicted by up to ~0.8 kt/km²/yr: the fold-3 extrapolation limit, flagged before the run.
+  - Label vs Phase 1 headline: 2.61 vs 2.79 within 25 km, from 1 km smoothing across the 25 km edge.
+- **Figure fix before writing up:** the first raster used np.round on x.5 km centres. Banker's rounding merged neighbouring cells, so the maps showed gaps and doubled cells. Changed to floor and redrew the figures from the saved predictions; the numbers are identical (asserted).
+- **Docs:** findings §4i, item 20, limitations, next steps, reproduce commands, output index; README.
