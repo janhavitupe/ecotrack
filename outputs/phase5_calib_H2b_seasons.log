@@ -1,6 +1,0 @@
-  seed 1  H2b CO adds temporal skill (L-fd)            effect +0.0008  p 0.45  ok   (5 min)
-  seed 2  H2b CO adds temporal skill (L-fd)            effect +0.0039  p 0.30  ok   (10 min)
-  seed 3  H2b CO adds temporal skill (L-fd)            effect +0.0038  p 0.25  ok   (15 min)
-  seed 4  H2b CO adds temporal skill (L-fd)            effect -0.0064  p 0.80  ok   (19 min)
-  seed 5  H2b CO adds temporal skill (L-fd)            effect +0.0063  p 0.30  ok   (23 min)
-False alarms on noise labels: 0 of 5 (0%; expected ~5%)

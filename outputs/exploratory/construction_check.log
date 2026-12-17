@@ -1,3 +1,0 @@
-C3 shuffled 850 hPa wind: rho vs 850 map -0.029  observed 0.9555  gain -0.0024  null 0.9557 +- 0.0026  effect -0.0002  p = 0.59  (10.4 min)
-C1 wind 100 m: rho vs 850 map +0.994  observed 0.9690  gain +0.0111  null 0.9576 +- 0.0038  effect +0.0113  p = 0.01  (11.4 min)
-C2 wind 10 m: rho vs 850 map +0.993  observed 0.9688  gain +0.0109  null 0.9578 +- 0.0038  effect +0.0110  p = 0.01  (11.1 min)
