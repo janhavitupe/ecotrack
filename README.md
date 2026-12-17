@@ -10,6 +10,14 @@ Study period: October 2019 – May 2024, October–May seasons.
 - **New here? Learning guide (everything from zero, chapters 1–14): [docs/guide/00_START_HERE.md](docs/guide/00_START_HERE.md)**
 - **Phase 1 report: [docs/phase1_report.md](docs/phase1_report.md)**
 - **Live demo (≈20 s): `python -m ecotrack.demo`** runs the core pipeline on the real data, satellite NO₂ → NOx emission → annual fossil CO₂, printing each step (writes only to `outputs/demo/`)
+- **Project-stage-1 review pack ([docs/project_stage_1/](docs/project_stage_1/)):**
+  - viva Q&A: [EcoTrack_Viva_QA.md](docs/project_stage_1/EcoTrack_Viva_QA.md);
+  - every method with its literature source and proof that it works: [EcoTrack_Methodology_and_Validation.md](docs/project_stage_1/EcoTrack_Methodology_and_Validation.md);
+  - step-by-step process log to the finished dataset, plus key findings: [EcoTrack_Process_Log_and_Key_Findings.md](docs/project_stage_1/EcoTrack_Process_Log_and_Key_Findings.md);
+  - commands for the examiner demo: [EcoTrack_Examiner_Demo_Commands.md](docs/project_stage_1/EcoTrack_Examiner_Demo_Commands.md);
+  - module-by-module code walkthrough (M1 acquisition to M8 ML), with code excerpts and real numbers: [EcoTrack_Code_Explained.md](docs/project_stage_1/EcoTrack_Code_Explained.md).
+
+  `python -m ecotrack.show_results` prints every stage's headline result from the saved outputs in about 2 s. `python -m ecotrack.show_images` draws the raw satellite images, the rotated plume, the 1 km feature layers and the label into `outputs/examiner/` (about 20 s).
 - **Phase 2 report: [docs/phase2_report.md](docs/phase2_report.md)**
 - **Phase 3 report (labels): [docs/phase3_report.md](docs/phase3_report.md)**
 - **Phase 4 report (regional training grid, model table, CV blocks): [docs/phase4_report.md](docs/phase4_report.md)** · **Analysis plan for the ML experiments: [docs/phase5_analysis_plan.md](docs/phase5_analysis_plan.md)** · **Phase 5 report (ML experiments, hypothesis tests, ablation): [docs/phase5_report.md](docs/phase5_report.md)**
